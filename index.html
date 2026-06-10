@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZARI — Premium Ethnic Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --plum: #2D0B2E; --plum-light: #3E1240; --plum-deep: #1A0620;
+  --gold: #C9A96E; --gold-light: #E2C992; --gold-pale: #F5EDD8;
+  --blush: #F5E6D8; --ivory: #FAF7F2;
+  --rose: #B8707A; --rose-deep: #8B4D56;
+  --charcoal: #18182A; --charcoal-2: #222238;
+  --text-main: #2A1F2D; --text-muted: #7A6B7D; --text-light: #B0A4B3;
+  --border: rgba(201,169,110,0.2); --border-soft: rgba(45,11,46,0.08);
+  --success: #3DA872; --warning: #E8A838; --danger: #D95555; --info: #5B9BD5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--text-main);line-height:1.6;}
+
+/* ════════════════ PAGES ════════════════ */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ════════════════ STORE NAV ════════════════ */
+.store-nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:rgba(250,247,242,0.97);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;height:68px;
+}
+.nav-logo{font-family:'Cormorant Garant',serif;font-size:1.9rem;font-weight:600;
+  color:var(--plum);letter-spacing:0.12em;text-decoration:none;cursor:pointer;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text-muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--plum);}
+.nav-right{display:flex;gap:1rem;align-items:center;}
+
+/* Cart icon */
+.cart-btn{position:relative;cursor:pointer;width:38px;height:38px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border-soft);background:transparent;
+  transition:all 0.2s;border-radius:2px;}
+.cart-btn:hover{border-color:var(--gold);background:var(--gold-pale);}
+.cart-count{position:absolute;top:-5px;right:-5px;background:var(--rose);color:white;
+  font-size:0.58rem;font-weight:700;width:15px;height:15px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;}
+
+/* Profile dropdown */
+.profile-wrapper{position:relative;}
+.profile-btn{
+  display:flex;align-items:center;gap:0.6rem;cursor:pointer;padding:0.4rem 0.8rem;
+  border:1px solid var(--border-soft);background:transparent;transition:all 0.2s;
+  border-radius:2px;
+}
+.profile-btn:hover{border-color:var(--gold);background:var(--gold-pale);}
+.profile-avatar{width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.72rem;font-weight:700;color:var(--plum);}
+.profile-name{font-size:0.78rem;font-weight:600;color:var(--plum);}
+.profile-chevron{font-size:0.6rem;color:var(--text-light);transition:transform 0.2s;}
+.profile-wrapper.open .profile-chevron{transform:rotate(180deg);}
+
+.profile-dropdown{
+  position:absolute;top:calc(100% + 8px);right:0;min-width:210px;
+  background:white;border:1px solid var(--border-soft);
+  box-shadow:0 12px 40px rgba(45,11,46,0.12);
+  opacity:0;pointer-events:none;transform:translateY(-6px);
+  transition:all 0.2s;z-index:1000;
+}
+.profile-wrapper.open .profile-dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+.dropdown-header{padding:0.9rem 1rem;border-bottom:1px solid var(--border-soft);}
+.dropdown-user{font-size:0.82rem;font-weight:600;color:var(--plum);}
+.dropdown-email{font-size:0.7rem;color:var(--text-muted);}
+.dropdown-item{
+  display:flex;align-items:center;gap:0.6rem;padding:0.65rem 1rem;
+  font-size:0.8rem;color:var(--text-main);cursor:pointer;transition:background 0.15s;
+}
+.dropdown-item:hover{background:var(--blush);}
+.dropdown-item.danger{color:var(--danger);}
+.dropdown-item.danger:hover{background:#fef2f2;}
+.dropdown-sep{height:1px;background:var(--border-soft);}
+.dropdown-icon{font-size:0.9rem;width:18px;text-align:center;}
+
+/* Login trigger (not logged in) */
+.login-btn{padding:0.5rem 1.2rem;background:var(--plum);color:var(--gold-light);
+  font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:all 0.2s;}
+.login-btn:hover{background:var(--plum-light);}
+
+/* ════════════════ STORE CONTENT ════════════════ */
+.store-body{padding-top:68px;}
+
+/* Hero */
+.hero{position:relative;height:calc(100vh - 68px);
+  background:linear-gradient(135deg,var(--plum) 0%,#4A1550 55%,#2D0B2E 100%);
+  display:flex;align-items:center;overflow:hidden;}
+.hero-shimmer{position:absolute;inset:0;
+  background:repeating-linear-gradient(105deg,
+    transparent 0%,transparent 40%,
+    rgba(201,169,110,0.04) 40%,rgba(201,169,110,0.04) 41%,
+    transparent 41%,transparent 80%,
+    rgba(201,169,110,0.02) 80%,rgba(201,169,110,0.02) 81%);
+  animation:shimmer 8s ease-in-out infinite alternate;}
+@keyframes shimmer{0%{transform:translateX(-4%) rotate(0);opacity:.6;}100%{transform:translateX(4%) rotate(.8deg);opacity:1;}}
+.hero-orb{position:absolute;right:8%;top:50%;transform:translateY(-50%);
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(201,169,110,0.14),rgba(184,112,122,0.07),transparent 70%);
+  border:1px solid rgba(201,169,110,0.08);
+  animation:pulse-orb 6s ease-in-out infinite;}
+.hero-orb::before{content:'';position:absolute;inset:35px;border-radius:50%;border:1px solid rgba(201,169,110,0.06);}
+.hero-orb::after{content:'';position:absolute;inset:90px;border-radius:50%;border:1px solid rgba(201,169,110,0.04);}
+@keyframes pulse-orb{0%,100%{transform:translateY(-50%) scale(1);}50%{transform:translateY(-50%) scale(1.03);}}
+.hero-content{position:relative;z-index:1;padding:0 2.5rem;max-width:660px;}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:0.8rem;}
+.hero-eyebrow::after{content:'';flex:1;max-width:55px;height:1px;background:var(--gold);opacity:.4;}
+.hero-title{font-family:'Cormorant Garant',serif;
+  font-size:clamp(3rem,6vw,5.5rem);font-weight:300;
+  color:var(--ivory);line-height:1.05;margin-bottom:1.5rem;}
+.hero-title em{font-style:italic;color:var(--gold-light);}
+.hero-sub{font-size:0.94rem;color:rgba(245,230,216,0.7);margin-bottom:2.5rem;
+  max-width:460px;font-weight:300;line-height:1.85;}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-gold{padding:0.85rem 2rem;background:var(--gold);color:var(--plum);
+  font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:all 0.25s;text-decoration:none;display:inline-block;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,169,110,0.3);}
+.btn-outline-gold{padding:0.85rem 2rem;background:transparent;
+  color:var(--gold-light);font-size:0.78rem;font-weight:500;letter-spacing:0.12em;
+  text-transform:uppercase;border:1px solid rgba(201,169,110,0.4);cursor:pointer;
+  transition:all 0.25s;text-decoration:none;display:inline-block;}
+.btn-outline-gold:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{position:absolute;bottom:2.5rem;right:2.5rem;display:flex;gap:2.5rem;}
+.hero-stat{text-align:right;}
+.hero-stat-num{font-family:'Cormorant Garant',serif;font-size:2rem;font-weight:500;color:var(--gold);line-height:1;}
+.hero-stat-label{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(201,169,110,0.5);margin-top:.2rem;}
+
+/* Marquee */
+.marquee-bar{background:var(--plum);padding:.9rem 0;overflow:hidden;}
+.marquee-track{display:flex;gap:3rem;animation:marquee 28s linear infinite;width:max-content;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-item{display:flex;align-items:center;gap:.9rem;font-size:0.7rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--gold);font-weight:500;white-space:nowrap;}
+.marquee-dot{width:4px;height:4px;background:var(--gold);border-radius:50%;opacity:.4;}
+
+/* Section */
+.section{padding:5rem 2.5rem;}
+.section-eyebrow{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;}
+.section-title{font-family:'Cormorant Garant',serif;font-size:clamp(2rem,3.5vw,2.8rem);
+  font-weight:400;color:var(--plum);line-height:1.15;margin-bottom:.4rem;}
+.section-sub{font-size:0.88rem;color:var(--text-muted);max-width:480px;}
+
+/* Categories */
+.cats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:2.5rem;}
+.cat-card{background:white;border:1px solid var(--border-soft);padding:2rem 1rem;text-align:center;
+  cursor:pointer;transition:all .3s;position:relative;overflow:hidden;}
+.cat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transition:transform .3s;}
+.cat-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(45,11,46,.08);}
+.cat-card:hover::after{transform:scaleX(1);}
+.cat-icon{font-size:2rem;margin-bottom:.7rem;}
+.cat-name{font-family:'Cormorant Garant',serif;font-size:1.05rem;font-weight:500;color:var(--plum);margin-bottom:.2rem;}
+.cat-count{font-size:0.7rem;color:var(--text-light);}
+
+/* Products */
+.products-sec{background:var(--blush);}
+.products-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;}
+.filter-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem;}
+.pill{padding:.38rem 1rem;font-size:0.7rem;font-weight:500;letter-spacing:.05em;
+  border:1px solid var(--border);background:white;color:var(--text-muted);cursor:pointer;
+  border-radius:100px;transition:all .2s;}
+.pill.active{background:var(--plum);color:var(--gold-light);border-color:var(--plum);}
+.pill:hover:not(.active){border-color:var(--gold);color:var(--plum);}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+.product-card{background:white;cursor:pointer;transition:all .3s;position:relative;
+  box-shadow:0 2px 8px rgba(45,11,46,.04);}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(45,11,46,.12);}
+.product-img{width:100%;height:280px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.product-img-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:5rem;transition:transform .4s;}
+.product-card:hover .product-img-bg{transform:scale(1.05);}
+.product-badge{position:absolute;top:10px;left:10px;font-size:0.6rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;padding:.22rem .6rem;}
+.badge-new{background:var(--plum);color:var(--gold-light);}
+.badge-sale{background:var(--rose);color:white;}
+.product-wish{position:absolute;top:10px;right:10px;width:30px;height:30px;
+  background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;opacity:0;transition:opacity .2s;box-shadow:0 2px 8px rgba(0,0,0,.1);border:none;font-size:.85rem;}
+.product-card:hover .product-wish{opacity:1;}
+.product-info{padding:1.1rem 1.25rem;}
+.product-stars{font-size:.68rem;color:var(--gold);margin-bottom:.3rem;}
+.product-name{font-family:'Cormorant Garant',serif;font-size:1rem;font-weight:500;color:var(--plum);margin-bottom:.2rem;}
+.product-desc{font-size:.75rem;color:var(--text-muted);margin-bottom:.65rem;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.product-price{font-family:'Cormorant Garant',serif;font-size:1.15rem;font-weight:600;color:var(--plum);}
+.product-price-old{font-size:.76rem;color:var(--text-light);text-decoration:line-through;margin-left:.35rem;}
+.add-cart-btn{width:30px;height:30px;background:var(--plum);color:var(--gold);
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;transition:all .2s;}
+.add-cart-btn:hover{background:var(--rose);}
+
+/* Feature banner */
+.feature-banner{background:linear-gradient(120deg,var(--plum) 0%,#5C1F60 100%);
+  margin:0 2.5rem 2rem;padding:2.5rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.feature-banner h3{font-family:'Cormorant Garant',serif;font-size:1.9rem;font-weight:400;color:var(--ivory);margin-bottom:.4rem;}
+.feature-banner p{font-size:.83rem;color:rgba(245,230,216,.65);}
+
+/* Testimonials */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+.testi-card{background:white;padding:1.75rem;border:1px solid var(--border-soft);position:relative;}
+.testi-card::before{content:'"';font-family:'Cormorant Garant',serif;font-size:5rem;
+  color:var(--gold);opacity:.12;position:absolute;top:.5rem;left:1.2rem;line-height:1;}
+.testi-stars{font-size:.68rem;color:var(--gold);margin-bottom:.65rem;}
+.testi-text{font-size:.84rem;color:var(--text-muted);line-height:1.85;font-style:italic;margin-bottom:1.1rem;}
+.testi-author{display:flex;align-items:center;gap:.65rem;}
+.t-avatar{width:38px;height:38px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.t-name{font-size:.8rem;font-weight:600;color:var(--plum);}
+.t-loc{font-size:.68rem;color:var(--text-light);}
+
+/* Footer */
+.footer{background:var(--plum);color:rgba(245,230,216,.6);padding:4rem 2.5rem 2rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-logo{font-family:'Cormorant Garant',serif;font-size:1.9rem;font-weight:600;
+  color:var(--ivory);letter-spacing:.12em;margin-bottom:.65rem;}
+.footer-logo span{color:var(--gold);}
+.footer-desc{font-size:.8rem;line-height:1.85;max-width:270px;}
+.fcol-title{font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem;}
+.fcol-links{list-style:none;}
+.fcol-links li{margin-bottom:.55rem;}
+.fcol-links a{font-size:.8rem;color:rgba(245,230,216,.6);text-decoration:none;transition:color .2s;}
+.fcol-links a:hover{color:var(--gold-light);}
+.footer-bottom{border-top:1px solid rgba(201,169,110,.1);padding-top:1.25rem;
+  display:flex;align-items:center;justify-content:space-between;font-size:.72rem;}
+
+/* ════════════════ CART DRAWER ════════════════ */
+.cart-overlay{position:fixed;inset:0;background:rgba(45,11,46,.5);z-index:1100;
+  opacity:0;pointer-events:none;transition:opacity .3s;}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:390px;
+  background:var(--ivory);z-index:1101;transform:translateX(100%);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;}
+.cart-drawer.open{transform:translateX(0);}
+.cart-dh{padding:1.4rem 1.5rem;border-bottom:1px solid var(--border-soft);
+  display:flex;align-items:center;justify-content:space-between;background:var(--plum);}
+.cart-dh-title{font-family:'Cormorant Garant',serif;font-size:1.2rem;color:var(--ivory);font-weight:400;}
+.close-btn{width:30px;height:30px;background:rgba(255,255,255,.1);border:none;
+  color:var(--gold);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+.cart-items{flex:1;overflow-y:auto;padding:1.25rem 1.5rem;}
+.cart-item{display:flex;gap:.9rem;padding:.9rem 0;border-bottom:1px solid var(--border-soft);}
+.cart-item-main{flex:1;min-width:0;}
+.ci-img{width:60px;height:75px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem;}
+.ci-name{font-size:.83rem;font-weight:500;color:var(--plum);margin-bottom:.2rem;}
+.ci-detail{font-size:.72rem;color:var(--text-muted);margin-bottom:.4rem;}
+.ci-price{font-family:'Cormorant Garant',serif;font-size:.98rem;color:var(--rose-deep);font-weight:600;}
+.qty-ctrl{display:flex;align-items:center;gap:.4rem;margin-top:.4rem;}
+.qty-btn{width:22px;height:22px;border:1px solid var(--border);background:white;cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;}
+.qty-val{font-size:.8rem;min-width:18px;text-align:center;}
+.cart-remove{border:none;background:transparent;color:var(--danger);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;margin-left:auto;}
+.cart-empty{text-align:center;color:var(--text-muted);font-size:.82rem;padding:2rem .75rem;}
+.cart-foot{padding:1.25rem 1.5rem;border-top:1px solid var(--border-soft);}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem;}
+.cart-total-lbl{font-size:.83rem;font-weight:600;color:var(--plum);}
+.cart-total-val{font-family:'Cormorant Garant',serif;font-size:1.35rem;color:var(--plum);font-weight:500;}
+.checkout-btn{width:100%;padding:.95rem;background:var(--plum);color:var(--gold-light);
+  border:none;cursor:pointer;font-size:.8rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;transition:all .2s;}
+.checkout-btn:hover{background:var(--plum-light);}
+.clear-cart-btn{width:100%;padding:.72rem;background:white;color:var(--danger);border:1px solid rgba(217,85,85,.25);
+  cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:.65rem;}
+.clear-cart-btn:hover{background:#fef2f2;}
+.cart-note{text-align:center;margin-top:.6rem;font-size:.68rem;color:var(--text-muted);}
+
+/* ════════════════ PRODUCT DETAIL ════════════════ */
+.pdp-page{min-height:100vh;background:var(--ivory);}
+.pdp-shell{padding-top:68px;}
+.pdp-wrap{max-width:1180px;margin:0 auto;padding:2rem 2.5rem 4rem;}
+.pdp-grid{display:grid;grid-template-columns:minmax(320px,1fr) minmax(320px,460px);gap:2.25rem;align-items:start;}
+.pdp-media{min-height:560px;display:flex;align-items:center;justify-content:center;font-size:8rem;border:1px solid var(--border-soft);}
+.pdp-eyebrow{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.65rem;}
+.pdp-title{font-family:'Cormorant Garant',serif;font-size:2.8rem;font-weight:400;line-height:1.05;color:var(--plum);margin-bottom:.5rem;}
+.pdp-price{font-family:'Cormorant Garant',serif;font-size:1.75rem;font-weight:600;color:var(--rose-deep);margin:.8rem 0;}
+.pdp-desc{font-size:.9rem;color:var(--text-muted);line-height:1.8;margin-bottom:1.4rem;}
+.pdp-options{border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);padding:1.1rem 0;margin-bottom:1.25rem;}
+.option-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.55rem;}
+.size-row{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1rem;}
+.size-btn{min-width:42px;height:38px;border:1px solid var(--border);background:white;cursor:pointer;font-weight:700;color:var(--plum);}
+.size-btn.active{background:var(--plum);color:var(--gold-light);border-color:var(--plum);}
+.pdp-qty{display:flex;align-items:center;gap:.7rem;}
+.pdp-qty .qty-btn{width:34px;height:34px;}
+.pdp-actions{display:flex;gap:.75rem;flex-wrap:wrap;}
+.pdp-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.25rem;}
+.pdp-meta-card{background:white;border:1px solid var(--border-soft);padding:.9rem;font-size:.74rem;color:var(--text-muted);}
+.pdp-meta-card strong{display:block;color:var(--plum);font-size:.8rem;margin-bottom:.2rem;}
+
+/* ════════════════ CHECKOUT ════════════════ */
+.checkout-page{min-height:100vh;background:#F3EEE9;}
+.checkout-nav{height:68px;background:var(--plum);display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;color:var(--ivory);}
+.checkout-logo{font-family:'Cormorant Garant',serif;font-size:1.7rem;font-weight:600;letter-spacing:.12em;}
+.checkout-logo span{color:var(--gold);}
+.checkout-shell{max-width:1120px;margin:0 auto;padding:2rem 2.5rem 3rem;}
+.checkout-steps{display:flex;align-items:center;gap:.6rem;margin-bottom:1.5rem;font-size:.72rem;
+  color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;}
+.checkout-steps strong{color:var(--plum);}
+.checkout-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:1.5rem;align-items:start;}
+.checkout-panel{background:white;border:1px solid var(--border-soft);padding:1.5rem;}
+.checkout-panel + .checkout-panel{margin-top:1rem;}
+.checkout-title{font-family:'Cormorant Garant',serif;font-size:1.55rem;font-weight:400;color:var(--plum);margin-bottom:.25rem;}
+.checkout-sub{font-size:.8rem;color:var(--text-muted);margin-bottom:1.2rem;}
+.checkout-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.checkout-form .form-group{margin-bottom:0;}
+.checkout-form .full{grid-column:1/-1;}
+.payment-options{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:.8rem;}
+.payment-card{border:1px solid var(--border-soft);background:var(--ivory);padding:.85rem;cursor:pointer;
+  display:flex;align-items:center;gap:.55rem;font-size:.8rem;font-weight:600;color:var(--plum);}
+.payment-card.active{border-color:var(--gold);background:var(--gold-pale);}
+.summary-card{position:sticky;top:1rem;}
+.summary-item{display:flex;gap:.8rem;padding:.85rem 0;border-bottom:1px solid var(--border-soft);}
+.summary-img{width:48px;height:58px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0;}
+.summary-name{font-size:.8rem;font-weight:600;color:var(--plum);}
+.summary-meta{font-size:.7rem;color:var(--text-muted);}
+.summary-price{font-family:'Cormorant Garant',serif;font-size:.95rem;color:var(--rose-deep);margin-top:.25rem;}
+.summary-row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--text-muted);margin:.7rem 0;}
+.summary-row.total{font-family:'Cormorant Garant',serif;font-size:1.35rem;color:var(--plum);font-weight:600;
+  border-top:1px solid var(--border-soft);padding-top:.9rem;margin-top:1rem;}
+.confirmation-wrap{max-width:680px;margin:0 auto;padding:3rem 2rem;text-align:center;}
+.confirmation-card{background:white;border:1px solid var(--border-soft);padding:2.4rem 2rem;}
+.confirm-icon{width:58px;height:58px;margin:0 auto 1rem;border-radius:50%;background:#E8F6EF;color:var(--success);
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;}
+.confirm-title{font-family:'Cormorant Garant',serif;font-size:2rem;font-weight:400;color:var(--plum);margin-bottom:.4rem;}
+.confirm-sub{font-size:.85rem;color:var(--text-muted);margin-bottom:1.4rem;}
+.order-id-box{background:var(--ivory);border:1px solid var(--border-soft);padding:1rem;margin:1.2rem auto;max-width:320px;}
+.order-id-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);}
+.order-id-value{font-family:'DM Mono',monospace;font-size:1.05rem;color:var(--plum);margin-top:.2rem;}
+.confirmation-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;}
+
+/* ════════════════ LOGIN MODAL ════════════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(45,11,46,.6);z-index:2000;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.login-modal{background:white;width:420px;max-width:95vw;padding:0;overflow:hidden;
+  transform:translateY(16px);transition:transform .3s;}
+.modal-overlay.open .login-modal{transform:translateY(0);}
+.modal-header{background:var(--plum);padding:2rem 2rem 1.5rem;position:relative;}
+.modal-logo{font-family:'Cormorant Garant',serif;font-size:1.7rem;font-weight:600;
+  color:var(--ivory);letter-spacing:.12em;margin-bottom:.3rem;}
+.modal-logo span{color:var(--gold);}
+.modal-subtitle{font-size:.78rem;color:rgba(201,169,110,.65);}
+.modal-close{position:absolute;top:1.2rem;right:1.2rem;background:rgba(255,255,255,.1);
+  border:none;color:var(--gold);width:28px;height:28px;cursor:pointer;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;}
+.modal-body{padding:1.75rem 2rem;}
+.modal-tabs{display:flex;margin-bottom:1.5rem;border-bottom:2px solid var(--border-soft);}
+.modal-tab{flex:1;padding:.65rem;text-align:center;font-size:.78rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;}
+.modal-tab.active{color:var(--plum);border-bottom-color:var(--gold);}
+.modal-tab-content{display:none;}
+.modal-tab-content.active{display:block;}
+.form-group{margin-bottom:1rem;}
+.form-label{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-muted);display:block;margin-bottom:.35rem;}
+.form-input{width:100%;padding:.7rem .9rem;border:1px solid var(--border-soft);
+  font-size:.85rem;font-family:inherit;outline:none;transition:border-color .2s;background:var(--ivory);}
+.form-input:focus{border-color:var(--gold);}
+.form-submit{width:100%;padding:.85rem;background:var(--plum);color:var(--gold-light);
+  border:none;cursor:pointer;font-size:.8rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;margin-top:.5rem;transition:all .2s;}
+.form-submit:hover{background:var(--plum-light);}
+.form-alt{text-align:center;font-size:.75rem;color:var(--text-muted);margin-top:.75rem;}
+.form-alt a{color:var(--rose-deep);cursor:pointer;text-decoration:none;font-weight:600;}
+.admin-login-link{display:block;text-align:center;font-size:.7rem;color:var(--text-light);
+  margin-top:.75rem;cursor:pointer;transition:color .2s;}
+.admin-login-link:hover{color:var(--rose);}
+
+/* ════════════════ CUSTOMER DASHBOARD ════════════════ */
+.cust-page{display:none;}
+.cust-page.active{display:block;}
+
+/* Customer Nav */
+.cust-nav{
+  position:sticky;top:0;z-index:800;
+  background:var(--plum);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:60px;
+}
+.cust-nav-left{display:flex;align-items:center;gap:1rem;}
+.back-btn{display:flex;align-items:center;gap:.5rem;cursor:pointer;
+  font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(201,169,110,.65);transition:color .2s;border:none;background:none;padding:.4rem .5rem;}
+.back-btn:hover{color:var(--gold);}
+.cust-nav-logo{font-family:'Cormorant Garant',serif;font-size:1.35rem;font-weight:600;
+  color:var(--ivory);letter-spacing:.12em;}
+.cust-nav-logo span{color:var(--gold);}
+.cust-nav-right{display:flex;align-items:center;gap:.75rem;}
+.cust-nav-user{font-size:.78rem;color:rgba(245,230,216,.7);}
+.cust-nav-avatar{width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:700;color:var(--plum);}
+
+/* Dashboard layout */
+.cust-layout{display:flex;min-height:calc(100vh - 60px);background:#F3EEE9;}
+.cust-sidebar{width:230px;flex-shrink:0;background:white;border-right:1px solid var(--border-soft);padding:1.5rem 0;}
+.cust-user-block{padding:0 1.25rem 1.25rem;border-bottom:1px solid var(--border-soft);margin-bottom:.5rem;}
+.cust-u-avatar{width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;font-weight:700;color:var(--plum);margin-bottom:.6rem;}
+.cust-u-name{font-size:.88rem;font-weight:600;color:var(--plum);}
+.cust-u-email{font-size:.7rem;color:var(--text-muted);}
+.cust-sidenav{list-style:none;}
+.cust-snav-item{display:flex;align-items:center;gap:.65rem;padding:.7rem 1.25rem;
+  font-size:.8rem;color:var(--text-muted);cursor:pointer;transition:all .2s;
+  border-left:2px solid transparent;}
+.cust-snav-item.active{background:#FAF6F0;color:var(--plum);border-left-color:var(--gold);font-weight:600;}
+.cust-snav-item:hover:not(.active){background:#FAF6F0;color:var(--text-main);}
+.cust-snav-icon{font-size:.9rem;width:18px;text-align:center;}
+.cust-content{flex:1;padding:2rem;}
+.cust-section{display:none;}
+.cust-section.active{display:block;}
+.cust-page-title{font-family:'Cormorant Garant',serif;font-size:1.75rem;font-weight:400;color:var(--plum);margin-bottom:.2rem;}
+.cust-page-sub{font-size:.8rem;color:var(--text-muted);margin-bottom:1.75rem;}
+
+/* KPI cards */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.75rem;}
+.kpi-card{background:white;padding:1.25rem;border:1px solid var(--border-soft);position:relative;overflow:hidden;}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;}
+.kpi-gold::before{background:var(--gold);}
+.kpi-rose::before{background:var(--rose);}
+.kpi-plum::before{background:var(--plum);}
+.kpi-green::before{background:var(--success);}
+.kpi-label{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.4rem;}
+.kpi-val{font-family:'Cormorant Garant',serif;font-size:1.85rem;font-weight:500;color:var(--plum);line-height:1;}
+.kpi-note{font-size:.7rem;color:var(--text-light);margin-top:.25rem;}
+
+/* Tables */
+.table-card{background:white;border:1px solid var(--border-soft);overflow:hidden;}
+.table-card-header{padding:1.1rem 1.4rem;border-bottom:1px solid var(--border-soft);
+  display:flex;align-items:center;justify-content:space-between;}
+.table-card-title{font-size:.85rem;font-weight:600;color:var(--plum);}
+table{width:100%;border-collapse:collapse;}
+thead th{background:var(--ivory);padding:.65rem 1.4rem;font-size:.63rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);
+  text-align:left;border-bottom:1px solid var(--border-soft);}
+tbody td{padding:.9rem 1.4rem;font-size:.8rem;color:var(--text-main);border-bottom:1px solid var(--border-soft);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:rgba(245,230,216,.25);}
+.tag-mono{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--text-muted);}
+.status-badge{padding:.22rem .65rem;font-size:.6rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;border-radius:100px;display:inline-block;}
+.s-delivered{background:rgba(61,168,114,.12);color:#267A4A;}
+.s-shipped{background:rgba(91,155,213,.12);color:#2A5F9A;}
+.s-processing{background:rgba(232,168,56,.12);color:#8A5808;}
+.s-pending{background:rgba(201,169,110,.15);color:#7A5830;}
+.s-cancelled{background:rgba(217,85,85,.12);color:#9A2020;}
+.s-low{background:rgba(217,85,85,.12);color:#9A2020;}
+.s-good{background:rgba(61,168,114,.12);color:#267A4A;}
+.s-reorder{background:rgba(232,168,56,.12);color:#8A5808;}
+.btn-sm{padding:.3rem .7rem;font-size:.68rem;font-weight:500;letter-spacing:.05em;
+  border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--text-muted);transition:all .2s;}
+.btn-sm:hover{border-color:var(--plum);color:var(--plum);}
+
+/* Wishlist grid */
+.wish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.wish-card{background:white;border:1px solid var(--border-soft);
+  display:flex;align-items:center;gap:.9rem;padding:.9rem;}
+.wish-img{width:60px;height:75px;flex-shrink:0;display:flex;align-items:center;
+  justify-content:center;font-size:1.9rem;border-radius:1px;}
+.wish-name{font-size:.82rem;font-weight:500;color:var(--plum);margin-bottom:.2rem;}
+.wish-price{font-family:'Cormorant Garant',serif;font-size:.96rem;color:var(--rose-deep);font-weight:600;margin-bottom:.4rem;}
+.wish-old{font-size:.72rem;color:var(--text-light);text-decoration:line-through;margin-left:.3rem;font-family:inherit;}
+
+/* Address */
+.addr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.addr-card{background:white;border:1px solid var(--border-soft);padding:1.4rem;}
+.addr-badge{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:.2rem .55rem;background:var(--plum);color:var(--gold);display:inline-block;margin-bottom:.65rem;}
+.addr-name{font-weight:600;font-size:.85rem;color:var(--plum);margin-bottom:.2rem;}
+.addr-txt{font-size:.78rem;color:var(--text-muted);line-height:1.75;}
+.addr-actions{display:flex;gap:.4rem;margin-top:.85rem;}
+.addr-add-card{background:white;border:2px dashed var(--border);padding:1.4rem;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:140px;}
+.addr-add-inner{text-align:center;color:var(--text-light);}
+.addr-add-icon{font-size:1.4rem;margin-bottom:.35rem;}
+
+/* Profile form */
+.profile-form{background:white;border:1px solid var(--border-soft);padding:1.75rem;max-width:580px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1rem;}
+.form-field{}
+.fl-label{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-muted);display:block;margin-bottom:.35rem;}
+.fl-input{width:100%;padding:.65rem .9rem;border:1px solid var(--border-soft);
+  font-size:.84rem;font-family:inherit;outline:none;background:var(--ivory);transition:border-color .2s;}
+.fl-input:focus{border-color:var(--gold);}
+.divider{height:1px;background:var(--border-soft);margin:1.25rem 0;}
+
+/* ════════════════ ADMIN — FULL SCREEN ════════════════ */
+.admin-page{display:none;min-height:100vh;background:#F0EDE8;}
+.admin-page.active{display:flex;}
+
+/* Admin Login */
+.admin-login-page{display:none;min-height:100vh;
+  background:linear-gradient(135deg,var(--charcoal) 0%,#2A1045 100%);
+  align-items:center;justify-content:center;}
+.admin-login-page.active{display:flex;}
+.admin-login-box{background:white;width:400px;max-width:92vw;overflow:hidden;}
+.alb-header{background:var(--charcoal);padding:2rem 2rem 1.5rem;}
+.alb-label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
+.alb-title{font-family:'Cormorant Garant',serif;font-size:1.6rem;font-weight:400;color:var(--ivory);}
+.alb-body{padding:1.75rem 2rem;}
+.alb-error{background:#fff1f0;border:1px solid rgba(217,85,85,.25);padding:.6rem .9rem;
+  font-size:.78rem;color:var(--danger);margin-bottom:1rem;display:none;}
+.alb-error.show{display:block;}
+.alb-hint{font-size:.72rem;color:var(--text-muted);margin-top:.75rem;text-align:center;}
+.alb-hint code{background:var(--blush);padding:.1rem .4rem;font-family:'DM Mono',monospace;color:var(--plum);}
+.alb-back{display:block;text-align:center;font-size:.72rem;color:var(--text-muted);margin-top:1rem;cursor:pointer;transition:color .2s;}
+.alb-back:hover{color:var(--plum);}
+
+/* Admin Sidebar */
+.admin-sidebar{width:215px;background:var(--charcoal);flex-shrink:0;padding:0;}
+.asb-header{padding:1.25rem 1.4rem;border-bottom:1px solid rgba(255,255,255,.06);}
+.asb-logo{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+.asb-sub{font-size:.62rem;color:rgba(255,255,255,.28);margin-top:.2rem;}
+.asb-user{display:flex;align-items:center;gap:.6rem;padding:.9rem 1.4rem;
+  border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:.5rem;}
+.asb-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--rose));
+  display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--plum);}
+.asb-uname{font-size:.78rem;color:rgba(255,255,255,.7);}
+.asb-role{font-size:.62rem;color:var(--gold);opacity:.7;}
+.asb-nav{list-style:none;}
+.asb-section{padding:.4rem 1.4rem .2rem;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(255,255,255,.22);margin-top:.4rem;}
+.asb-item{display:flex;align-items:center;gap:.6rem;padding:.6rem 1.4rem;
+  font-size:.78rem;color:rgba(255,255,255,.48);cursor:pointer;
+  transition:all .2s;border-left:2px solid transparent;}
+.asb-item.active{background:rgba(201,169,110,.08);color:var(--gold);border-left-color:var(--gold);}
+.asb-item:hover:not(.active){color:rgba(255,255,255,.8);background:rgba(255,255,255,.03);}
+.asb-badge{margin-left:auto;background:var(--rose);color:white;
+  font-size:.58rem;font-weight:700;padding:.08rem .38rem;border-radius:100px;}
+.asb-logout{margin-top:auto;padding:.6rem 1.4rem;display:flex;align-items:center;gap:.6rem;
+  font-size:.78rem;color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;border:none;background:none;width:100%;}
+.asb-logout:hover{color:var(--danger);}
+.admin-sidebar-inner{display:flex;flex-direction:column;height:100%;}
+
+/* Admin main */
+.admin-main{flex:1;padding:1.75rem;overflow-y:auto;min-width:0;}
+.admin-section{display:none;}
+.admin-section.active{display:block;}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;}
+.atb-left{}
+.admin-page-title{font-family:'Cormorant Garant',serif;font-size:1.65rem;font-weight:400;color:var(--plum);}
+.admin-date{font-size:.72rem;color:var(--text-muted);}
+.atb-right{display:flex;gap:.65rem;align-items:center;}
+.notif-btn{position:relative;width:34px;height:34px;border:1px solid var(--border-soft);
+  background:white;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;}
+.notif-dot{position:absolute;top:5px;right:5px;width:6px;height:6px;background:var(--rose);border-radius:50%;}
+.admin-action-note{display:none;background:#ecfdf3;border:1px solid rgba(61,168,114,.2);color:var(--success);
+  padding:.65rem .9rem;font-size:.78rem;margin-bottom:1rem;}
+.admin-action-note.show{display:block;}
+.admin-form-card{display:none;background:white;border:1px solid var(--border-soft);padding:1.4rem;margin-bottom:1.5rem;}
+.admin-form-card.open{display:block;}
+.admin-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;}
+.admin-form-grid .full{grid-column:1/-1;}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.settings-card{background:white;border:1px solid var(--border-soft);padding:1.4rem;}
+.settings-card-title{font-size:.86rem;font-weight:700;color:var(--plum);margin-bottom:.8rem;}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid var(--border-soft);font-size:.8rem;color:var(--text-muted);}
+.toggle-row:last-child{border-bottom:none;}
+.toggle-row input{width:18px;height:18px;accent-color:var(--plum);}
+
+/* Admin KPIs */
+.adm-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem;}
+.adm-kpi{background:white;padding:1.2rem 1.4rem;border:1px solid var(--border-soft);
+  display:flex;align-items:flex-start;justify-content:space-between;}
+.adm-kpi-val{font-family:'Cormorant Garant',serif;font-size:1.65rem;font-weight:500;color:var(--plum);line-height:1;}
+.adm-kpi-lbl{font-size:.67rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem;}
+.adm-kpi-trend{font-size:.68rem;margin-top:.45rem;}
+.t-up{color:var(--success);}
+.t-down{color:var(--danger);}
+.t-warn{color:var(--warning);}
+.adm-kpi-icon{width:38px;height:38px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.i-gold{background:rgba(201,169,110,.12);}
+.i-rose{background:rgba(184,112,122,.12);}
+.i-plum{background:rgba(45,11,46,.07);}
+.i-green{background:rgba(61,168,114,.1);}
+
+/* Charts */
+.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+.chart-card{background:white;border:1px solid var(--border-soft);padding:1.4rem;}
+.chart-title{font-size:.8rem;font-weight:600;color:var(--plum);margin-bottom:1.1rem;}
+.bar-chart{display:flex;align-items:flex-end;gap:.45rem;height:110px;}
+.bar-grp{flex:1;display:flex;flex-direction:column;align-items:center;gap:.25rem;}
+.bar{width:100%;border-radius:1px 1px 0 0;background:linear-gradient(to top,var(--plum),var(--plum-light));cursor:pointer;transition:opacity .2s;}
+.bar:hover{opacity:.7;}
+.bar.gold{background:linear-gradient(to top,var(--gold),var(--gold-light));}
+.bar-lbl{font-size:.58rem;color:var(--text-light);font-family:'DM Mono',monospace;}
+.donut-wrap{display:flex;align-items:center;gap:1.25rem;}
+.donut-legend-item{display:flex;align-items:center;gap:.45rem;margin-bottom:.45rem;font-size:.73rem;}
+.d-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.d-lbl{color:var(--text-muted);}
+.d-val{font-weight:600;color:var(--plum);margin-left:auto;padding-left:.6rem;}
+
+/* Transactions */
+.txn-list{background:white;border:1px solid var(--border-soft);}
+.txn-item{display:flex;align-items:center;gap:.9rem;padding:.85rem 1.4rem;border-bottom:1px solid var(--border-soft);}
+.txn-item:last-child{border-bottom:none;}
+.txn-icon{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+.txn-in{background:rgba(61,168,114,.1);}
+.txn-out{background:rgba(217,85,85,.1);}
+.txn-name{font-size:.8rem;font-weight:500;color:var(--plum);}
+.txn-ref{font-size:.67rem;color:var(--text-muted);font-family:'DM Mono',monospace;}
+.txn-amt{margin-left:auto;font-size:.85rem;font-weight:600;}
+.credit{color:var(--success);}
+.debit{color:var(--danger);}
+.pay-summary{background:white;border:1px solid var(--border-soft);padding:1.4rem;}
+.pay-row{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--border-soft);}
+.pay-row:last-child{border-bottom:none;}
+.pay-lbl{font-size:.78rem;color:var(--text-muted);}
+.pay-val{font-family:'Cormorant Garant',serif;font-size:.95rem;font-weight:600;color:var(--plum);}
+
+/* Inventory */
+.inv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem;}
+.inv-card{background:white;border:1px solid var(--border-soft);padding:1.1rem;}
+.inv-name{font-size:.82rem;font-weight:500;color:var(--plum);margin-bottom:.4rem;}
+.inv-num{font-family:'Cormorant Garant',serif;font-size:1.7rem;font-weight:500;color:var(--plum);line-height:1;}
+.inv-unit{font-size:.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.1em;}
+.inv-bar-bg{height:3px;background:var(--blush);margin-top:.6rem;border-radius:2px;}
+.inv-fill{height:100%;border-radius:2px;}
+.inv-fill.good{background:var(--gold);}
+.inv-fill.low{background:var(--danger);}
+.inv-fill.warn{background:var(--warning);}
+.inv-status{font-size:.66rem;color:var(--text-muted);margin-top:.35rem;}
+
+/* Search bar */
+.search-bar{display:flex;align-items:center;gap:.4rem;padding:.5rem .9rem;
+  background:var(--ivory);border:1px solid var(--border-soft);width:200px;}
+.search-bar input{border:none;background:transparent;font-size:.78rem;color:var(--text-main);outline:none;width:100%;}
+.search-icon{font-size:.8rem;color:var(--text-light);}
+
+/* Customers */
+.cust-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;}
+
+/* Payment 2-col */
+.pay-2col{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;}
+
+@keyframes live-blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+.live-dot{width:7px;height:7px;background:var(--success);border-radius:50%;
+  display:inline-block;animation:live-blink 1.5s infinite;}
+.live-lbl{font-size:.7rem;color:var(--success);font-weight:500;}
+
+@media(max-width:1024px){
+  .products-grid,.inv-grid{grid-template-columns:repeat(3,1fr);}
+  .adm-kpi-row,.kpi-row{grid-template-columns:repeat(2,1fr);}
+  .charts-row,.pay-2col{grid-template-columns:1fr;}
+  .checkout-grid{grid-template-columns:1fr;}
+  .summary-card{position:static;}
+  .pdp-grid{grid-template-columns:1fr;}
+  .pdp-media{min-height:420px;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .products-grid,.wish-grid,.inv-grid{grid-template-columns:repeat(2,1fr);}
+  .testi-grid,.addr-grid,.cust-kpi{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cats-grid{grid-template-columns:repeat(3,1fr);}
+  .cust-sidebar,.admin-sidebar{width:52px;}
+  .cust-u-name,.cust-u-email,.cust-snav-item span,.asb-section,.asb-uname,.asb-role,.asb-sub,.asb-logo{display:none;}
+  .checkout-nav{padding:0 1rem;}
+  .checkout-shell{padding:1.25rem 1rem 2rem;}
+  .checkout-form,.payment-options,.admin-form-grid,.settings-grid{grid-template-columns:1fr;}
+  .pdp-wrap{padding:1.25rem 1rem 2.5rem;}
+  .pdp-title{font-size:2.2rem;}
+  .pdp-media{min-height:320px;font-size:5.5rem;}
+  .pdp-meta{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 1: STORE
+══════════════════════════════════════════════ -->
+<div class="page active" id="page-store">
+
+  <!-- Store Navbar -->
+  <nav class="store-nav">
+    <a class="nav-logo" onclick="goTo('page-store')">Z<span>A</span>RI</a>
+    <ul class="nav-links">
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Lookbook</a></li>
+      <li><a href="#">Occasions</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <!-- Cart -->
+      <button class="cart-btn" onclick="toggleCart()">
+        🛍️ <span class="cart-count" id="cartCount">3</span>
+      </button>
+
+      <!-- Profile area — changes based on login state -->
+      <div id="navNotLoggedIn">
+        <button class="login-btn" onclick="openModal()">Sign In</button>
+      </div>
+
+      <div class="profile-wrapper" id="navLoggedIn" style="display:none;">
+        <div class="profile-btn" onclick="toggleProfileDrop()">
+          <div class="profile-avatar">P</div>
+          <span class="profile-name">Priya</span>
+          <span class="profile-chevron">▼</span>
+        </div>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-user">Priya Reddy</div>
+            <div class="dropdown-email">priya.r@gmail.com</div>
+          </div>
+          <div class="dropdown-item" onclick="goToCustomerDash()">
+            <span class="dropdown-icon">📊</span> Dashboard
+          </div>
+          <div class="dropdown-sep"></div>
+          <div class="dropdown-item" onclick="signOut()">
+            <span class="dropdown-icon">🚪</span> Sign Out
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="store-body">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-shimmer"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">New Season 2025</div>
+        <h1 class="hero-title">Draped in<br><em>Timeless</em><br>Elegance</h1>
+        <p class="hero-sub">Handcrafted sarees, festive lehengas & fusion silhouettes that celebrate the art of Indian weaving — curated for the modern woman.</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn-gold">Explore Collection</a>
+          <a href="#" class="btn-outline-gold">View Lookbook</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">1,200+</div><div class="hero-stat-label">Styles</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">18K+</div><div class="hero-stat-label">Happy Clients</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">40+</div><div class="hero-stat-label">Weavers</div></div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot"></span>Free shipping on orders above ₹3,000</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Exclusive Festive Collection — Now Live</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Authentic Handwoven Banarasi & Kanjivaram</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Custom Blouse Stitching Available</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>COD Available Across India</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Free shipping on orders above ₹3,000</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Exclusive Festive Collection — Now Live</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Authentic Handwoven Banarasi & Kanjivaram</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Custom Blouse Stitching Available</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>COD Available Across India</span>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="section-eyebrow">Browse by Category</div>
+      <h2 class="section-title">Find Your Style</h2>
+      <div class="cats-grid">
+        <div class="cat-card" onclick="goToCategory('Sarees')"><div class="cat-icon">🥻</div><div class="cat-name">Sarees</div><div class="cat-count">380+ designs</div></div>
+        <div class="cat-card" onclick="goToCategory('Bridal')"><div class="cat-icon">👗</div><div class="cat-name">Lehengas</div><div class="cat-count">220+ designs</div></div>
+        <div class="cat-card" onclick="goToCategory('Suits')"><div class="cat-icon">🌸</div><div class="cat-name">Salwar Suits</div><div class="cat-count">310+ designs</div></div>
+        <div class="cat-card" onclick="goToCategory('Fusion')"><div class="cat-icon">✨</div><div class="cat-name">Fusion Wear</div><div class="cat-count">190+ designs</div></div>
+        <div class="cat-card" onclick="goToCategory('Accessories')"><div class="cat-icon">💍</div><div class="cat-name">Accessories</div><div class="cat-count">140+ pieces</div></div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section products-sec" id="productsSection">
+      <div class="products-header">
+        <div>
+          <div class="section-eyebrow">Featured Products</div>
+          <h2 class="section-title">Curated Picks</h2>
+          <div class="filter-pills">
+            <button class="pill active" onclick="filterPill(this)">All</button>
+            <button class="pill" onclick="filterPill(this)">New Arrivals</button>
+            <button class="pill" onclick="filterPill(this)">Bestsellers</button>
+            <button class="pill" onclick="filterPill(this)">Under ₹5,000</button>
+            <button class="pill" onclick="filterPill(this)">Festive</button>
+            <button class="pill" onclick="filterPill(this)">Bridal</button>
+          </div>
+        </div>
+        <a href="#" class="btn-gold">View All</a>
+      </div>
+      <div class="products-grid">
+        <div class="product-card" onclick="openProduct('banarasi')">
+          <div class="product-img"><div class="product-img-bg" style="background:linear-gradient(135deg,#F0E4D0,#E8D4BC)">🥻</div><span class="product-badge badge-new">New</span><button class="product-wish" onclick="event.stopPropagation()">🤍</button></div>
+          <div class="product-info"><div class="product-stars">★★★★★</div><div class="product-name">Banarasi Silk Saree</div><div class="product-desc">Pure silk · Gold zari border · Woven in Varanasi</div><div class="product-footer"><div><span class="product-price">₹8,499</span><span class="product-price-old">₹11,000</span></div><button class="add-cart-btn" onclick="event.stopPropagation();addCart('banarasi')">+</button></div></div>
+        </div>
+        <div class="product-card" onclick="openProduct('bridal')">
+          <div class="product-img"><div class="product-img-bg" style="background:linear-gradient(135deg,#E8D0E8,#D8B8D8)">👗</div><span class="product-badge badge-sale">Sale</span><button class="product-wish" onclick="event.stopPropagation()">🤍</button></div>
+          <div class="product-info"><div class="product-stars">★★★★☆</div><div class="product-name">Bridal Lehenga Set</div><div class="product-desc">Embroidered dupatta · Heavy work · 3-piece set</div><div class="product-footer"><div><span class="product-price">₹24,999</span><span class="product-price-old">₹35,000</span></div><button class="add-cart-btn" onclick="event.stopPropagation();addCart('bridal')">+</button></div></div>
+        </div>
+        <div class="product-card" onclick="openProduct('kanjivaram')">
+          <div class="product-img"><div class="product-img-bg" style="background:linear-gradient(135deg,#D0E8E0,#B8D8C8)">🌸</div><span class="product-badge badge-new">New</span><button class="product-wish" onclick="event.stopPropagation()">🤍</button></div>
+          <div class="product-info"><div class="product-stars">★★★★★</div><div class="product-name">Kanjivaram Silk Saree</div><div class="product-desc">Temple border · Rich pallu · Contrast blouse</div><div class="product-footer"><div><span class="product-price">₹12,750</span></div><button class="add-cart-btn" onclick="event.stopPropagation();addCart('kanjivaram')">+</button></div></div>
+        </div>
+        <div class="product-card" onclick="openProduct('anarkali')">
+          <div class="product-img"><div class="product-img-bg" style="background:linear-gradient(135deg,#F0D8D0,#E8C8B8)">✨</div><button class="product-wish" onclick="event.stopPropagation()">🤍</button></div>
+          <div class="product-info"><div class="product-stars">★★★★☆</div><div class="product-name">Anarkali Fusion Dress</div><div class="product-desc">Georgette · Sequin work · Palazzo pants</div><div class="product-footer"><div><span class="product-price">₹6,499</span><span class="product-price-old">₹8,000</span></div><button class="add-cart-btn" onclick="event.stopPropagation();addCart('anarkali')">+</button></div></div>
+        </div>
+        <div class="product-card" onclick="openProduct('paithani')">
+          <div class="product-img"><div class="product-img-bg" style="background:linear-gradient(135deg,#E0D8F0,#C8B8E8)">🥻</div><span class="product-badge badge-new">New</span><button class="product-wish" onclick="event.stopPropagation()">🤍</button></div>
+          <div class="product-info"><div class="product-stars">★★★★★</div><div class="product-name">Paithani Silk Saree</div><div class="product-desc">Peacock motif · Traditional weave · Maharashtra</div><div class="product-footer"><div><span class="product-price">₹15,200</span></div><button class="add-cart-btn" onclick="event.stopPropagation();addCart('paithani')">+</button></div></div>
+        </div>
+        <div class="product-card" onclick="openProduct('coord')">
+          <div class="product-img"><div class="product-img-bg" style="background:linear-gradient(135deg,#F0E8D0,#E8D8B8)">👗</div><span class="product-badge badge-sale">Sale</span><button class="product-wish" onclick="event.stopPropagation()">🤍</button></div>
+          <div class="product-info"><div class="product-stars">★★★★☆</div><div class="product-name">Indo-Western Co-ord Set</div><div class="product-desc">Crop top · Wide leg pants · Dupatta</div><div class="product-footer"><div><span class="product-price">₹4,299</span><span class="product-price-old">₹5,500</span></div><button class="add-cart-btn" onclick="event.stopPropagation();addCart('coord')">+</button></div></div>
+        </div>
+        <div class="product-card" onclick="openProduct('chanderi')">
+          <div class="product-img"><div class="product-img-bg" style="background:linear-gradient(135deg,#D8E8F0,#B8D0E8)">🌸</div><button class="product-wish" onclick="event.stopPropagation()">🤍</button></div>
+          <div class="product-info"><div class="product-stars">★★★★★</div><div class="product-name">Chanderi Cotton Suit</div><div class="product-desc">Handblock print · Casual chic · Lightweight</div><div class="product-footer"><div><span class="product-price">₹3,899</span></div><button class="add-cart-btn" onclick="event.stopPropagation();addCart('chanderi')">+</button></div></div>
+        </div>
+        <div class="product-card" onclick="openProduct('kundan')">
+          <div class="product-img"><div class="product-img-bg" style="background:linear-gradient(135deg,#F0D0D8,#E8B8C0)">💍</div><span class="product-badge badge-new">New</span><button class="product-wish" onclick="event.stopPropagation()">🤍</button></div>
+          <div class="product-info"><div class="product-stars">★★★★☆</div><div class="product-name">Kundan Jewellery Set</div><div class="product-desc">Necklace · Earrings · Maang tikka · Polki work</div><div class="product-footer"><div><span class="product-price">₹9,800</span><span class="product-price-old">₹13,000</span></div><button class="add-cart-btn" onclick="event.stopPropagation();addCart('kundan')">+</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner -->
+    <div class="feature-banner">
+      <div><h3>Bridal Collection 2025 — Now Available</h3><p>Couture lehengas, hand-embroidered sarees & custom designs for your special day</p></div>
+      <a href="#" class="btn-gold">Explore Bridal ✦</a>
+    </div>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="section-eyebrow">What Our Clients Say</div>
+      <h2 class="section-title">Loved Across India</h2>
+      <div class="testi-grid">
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">The Banarasi saree arrived beautifully packed. The quality is unmatched — even better in person. ZARI has become my go-to for every occasion.</p><div class="testi-author"><div class="t-avatar">👩</div><div><div class="t-name">Priya Sharma</div><div class="t-loc">Mumbai · Verified Buyer</div></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">Ordered the bridal lehenga for my daughter's wedding. Absolutely gorgeous craftsmanship. The embroidery detail is phenomenal and delivery was prompt.</p><div class="testi-author"><div class="t-avatar">👩‍🦳</div><div><div class="t-name">Rekha Nair</div><div class="t-loc">Hyderabad · Verified Buyer</div></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★☆</div><p class="testi-text">The Kanjivaram silk saree is stunning. Rich colours, heavy silk, and the zari work is impeccable. Received so many compliments at the wedding!</p><div class="testi-author"><div class="t-avatar">🧕</div><div><div class="t-name">Fatima Begum</div><div class="t-loc">Chennai · Verified Buyer</div></div></div></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div><div class="footer-logo">Z<span>A</span>RI</div><p class="footer-desc">Celebrating the artistry of Indian weaves, curated for the modern woman. Each piece is a story of craft, culture, and elegance.</p></div>
+        <div><div class="fcol-title">Shop</div><ul class="fcol-links"><li><a href="#">Sarees</a></li><li><a href="#">Lehengas</a></li><li><a href="#">Salwar Suits</a></li><li><a href="#">Fusion Wear</a></li><li><a href="#">Accessories</a></li></ul></div>
+        <div><div class="fcol-title">Help</div><ul class="fcol-links"><li><a href="#">Size Guide</a></li><li><a href="#">Shipping Policy</a></li><li><a href="#">Returns</a></li><li><a href="#">Care Instructions</a></li><li><a href="#">Contact Us</a></li></ul></div>
+        <div><div class="fcol-title">Connect</div><ul class="fcol-links"><li><a href="#">Instagram</a></li><li><a href="#">Pinterest</a></li><li><a href="#">WhatsApp</a></li><li><a href="#">YouTube</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 ZARI Boutique. All rights reserved.</span><span>Crafted with ♥ in Hyderabad</span></div>
+    </footer>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PRODUCT DETAIL
+══════════════════════════════════════════════ -->
+<div class="page pdp-page" id="page-product">
+  <nav class="store-nav">
+    <a class="nav-logo" onclick="goTo('page-store')">Z<span>A</span>RI</a>
+    <div class="nav-right">
+      <button class="back-btn" style="color:var(--plum);" onclick="goTo('page-store')">Back to Store</button>
+      <button class="cart-btn" onclick="toggleCart()">🛍️ <span class="cart-count" id="pdpCartCount">3</span></button>
+    </div>
+  </nav>
+  <div class="pdp-shell">
+    <div class="pdp-wrap">
+      <div class="pdp-grid">
+        <div class="pdp-media" id="pdpMedia" style="background:linear-gradient(135deg,#F0E4D0,#E8D4BC)">🥻</div>
+        <div>
+          <div class="pdp-eyebrow" id="pdpCategory">Sarees</div>
+          <h1 class="pdp-title" id="pdpTitle">Banarasi Silk Saree</h1>
+          <div class="product-stars" id="pdpStars">★★★★★</div>
+          <div class="pdp-price" id="pdpPrice">₹8,499</div>
+          <p class="pdp-desc" id="pdpDesc">Pure silk with gold zari border, woven in Varanasi and finished for festive occasions.</p>
+          <div class="pdp-options">
+            <div class="option-label">Select Size</div>
+            <div class="size-row" id="pdpSizes"></div>
+            <div class="option-label">Quantity</div>
+            <div class="pdp-qty">
+              <button class="qty-btn" onclick="changePdpQty(-1)">−</button>
+              <span class="qty-val" id="pdpQty">1</span>
+              <button class="qty-btn" onclick="changePdpQty(1)">+</button>
+            </div>
+          </div>
+          <div class="pdp-actions">
+            <button class="btn-gold" onclick="addSelectedProductToCart()">Add to Cart</button>
+            <button class="btn-outline-gold" style="color:var(--plum);border-color:var(--border);" onclick="toggleCart()">View Cart</button>
+          </div>
+          <div class="pdp-meta">
+            <div class="pdp-meta-card"><strong>Delivery</strong>Free shipping above ₹3,000</div>
+            <div class="pdp-meta-card"><strong>Returns</strong>7-day easy exchange</div>
+            <div class="pdp-meta-card"><strong>Craft</strong>Hand-finished details</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     CHECKOUT
+══════════════════════════════════════════════ -->
+<div class="page checkout-page" id="page-checkout">
+  <nav class="checkout-nav">
+    <div class="checkout-logo">Z<span>A</span>RI</div>
+    <button class="back-btn" onclick="goTo('page-store')">Back to Store</button>
+  </nav>
+  <div class="checkout-shell">
+    <div class="checkout-steps"><strong>Cart</strong><span>/</span><strong>Checkout</strong><span>/</span><span>Confirmation</span></div>
+    <div class="checkout-grid">
+      <div>
+        <div class="checkout-panel">
+          <div class="checkout-title">Delivery Details</div>
+          <div class="checkout-sub">Confirm where this ZARI order should be delivered.</div>
+          <div class="checkout-form">
+            <div class="form-group"><label class="form-label">First Name</label><input class="form-input" value="Priya"></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" value="Reddy"></div>
+            <div class="form-group full"><label class="form-label">Email</label><input class="form-input" value="priya.r@gmail.com"></div>
+            <div class="form-group full"><label class="form-label">Address</label><input class="form-input" value="12, Jubilee Hills Road No.36"></div>
+            <div class="form-group"><label class="form-label">City</label><input class="form-input" value="Hyderabad"></div>
+            <div class="form-group"><label class="form-label">Pincode</label><input class="form-input" value="500033"></div>
+          </div>
+        </div>
+        <div class="checkout-panel">
+          <div class="checkout-title">Payment</div>
+          <div class="checkout-sub">Choose a payment method for this demo checkout.</div>
+          <div class="payment-options">
+            <button class="payment-card active" onclick="selectPayment(this)">💳 Card</button>
+            <button class="payment-card" onclick="selectPayment(this)">📱 UPI</button>
+            <button class="payment-card" onclick="selectPayment(this)">💵 COD</button>
+          </div>
+          <div class="checkout-form" style="margin-top:1rem;">
+            <div class="form-group full"><label class="form-label">Card Number</label><input class="form-input" value="4242 4242 4242 4242"></div>
+            <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" value="12/28"></div>
+            <div class="form-group"><label class="form-label">CVV</label><input class="form-input" value="123"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="checkout-panel summary-card">
+        <div class="checkout-title">Order Summary</div>
+        <div id="checkoutItems"></div>
+        <div class="summary-row"><span>Subtotal</span><span id="checkoutSubtotal">₹43,298</span></div>
+        <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+        <div class="summary-row"><span>Taxes</span><span>Included</span></div>
+        <div class="summary-row total"><span>Total</span><span id="checkoutTotal">₹43,298</span></div>
+        <button class="checkout-btn" onclick="completePayment()">Pay & Place Order</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAYMENT CONFIRMATION
+══════════════════════════════════════════════ -->
+<div class="page checkout-page" id="page-confirmation">
+  <nav class="checkout-nav">
+    <div class="checkout-logo">Z<span>A</span>RI</div>
+    <button class="back-btn" onclick="goTo('page-store')">Back to Store</button>
+  </nav>
+  <div class="confirmation-wrap">
+    <div class="confirmation-card">
+      <div class="confirm-icon">✓</div>
+      <div class="confirm-title">Payment Confirmed</div>
+      <div class="confirm-sub">Your order has been placed successfully. We sent the confirmation details to your email.</div>
+      <div class="order-id-box">
+        <div class="order-id-label">Order ID</div>
+        <div class="order-id-value" id="confirmedOrderId">#ZR-00000</div>
+      </div>
+      <div class="summary-row"><span>Paid Amount</span><span id="confirmedAmount">₹43,298</span></div>
+      <div class="summary-row"><span>Payment Status</span><span>Success</span></div>
+      <div class="confirmation-actions">
+        <button class="btn-gold" onclick="goTo('page-store')">Continue Shopping</button>
+        <button class="btn-outline-gold" style="color:var(--plum);border-color:var(--border);" onclick="goToCustomerDash()">View Dashboard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 2: CUSTOMER DASHBOARD (via profile dropdown)
+══════════════════════════════════════════════ -->
+<div class="page" id="page-customer">
+  <nav class="cust-nav">
+    <div class="cust-nav-left">
+      <button class="back-btn" onclick="goTo('page-store')">← Back to Store</button>
+      <div class="cust-nav-logo">Z<span>A</span>RI</div>
+    </div>
+    <div class="cust-nav-right">
+      <span class="cust-nav-user">Priya Reddy</span>
+      <div class="cust-nav-avatar">P</div>
+    </div>
+  </nav>
+  <div class="cust-layout">
+    <!-- Sidebar -->
+    <aside class="cust-sidebar">
+      <div class="cust-user-block">
+        <div class="cust-u-avatar">P</div>
+        <div class="cust-u-name">Priya Reddy</div>
+        <div class="cust-u-email">priya.r@gmail.com</div>
+      </div>
+      <ul class="cust-sidenav">
+        <li class="cust-snav-item active" onclick="switchCustSection('cs-overview',this)"><span class="cust-snav-icon">📊</span><span>Overview</span></li>
+        <li class="cust-snav-item" onclick="switchCustSection('cs-orders',this)"><span class="cust-snav-icon">📦</span><span>My Orders</span></li>
+        <li class="cust-snav-item" onclick="switchCustSection('cs-wishlist',this)"><span class="cust-snav-icon">🤍</span><span>Wishlist</span></li>
+        <li class="cust-snav-item" onclick="switchCustSection('cs-addresses',this)"><span class="cust-snav-icon">📍</span><span>Addresses</span></li>
+        <li class="cust-snav-item" onclick="switchCustSection('cs-profile',this)"><span class="cust-snav-icon">👤</span><span>Profile</span></li>
+      </ul>
+    </aside>
+    <!-- Content -->
+    <div class="cust-content">
+      <!-- Overview -->
+      <div class="cust-section active" id="cs-overview">
+        <div class="cust-page-title">Welcome back, Priya ✨</div>
+        <div class="cust-page-sub">Here's a summary of your ZARI activity</div>
+        <div class="kpi-row">
+          <div class="kpi-card kpi-gold"><div class="kpi-label">Total Orders</div><div class="kpi-val">14</div><div class="kpi-note">Since Jan 2023</div></div>
+          <div class="kpi-card kpi-rose"><div class="kpi-label">Total Spent</div><div class="kpi-val">₹1.2L</div><div class="kpi-note">Lifetime value</div></div>
+          <div class="kpi-card kpi-plum"><div class="kpi-label">Wishlist Items</div><div class="kpi-val">8</div><div class="kpi-note">3 on sale now</div></div>
+          <div class="kpi-card kpi-green"><div class="kpi-label">ZARI Points</div><div class="kpi-val">2,480</div><div class="kpi-note">≈ ₹248 reward</div></div>
+        </div>
+        <div class="table-card">
+          <div class="table-card-header"><span class="table-card-title">Recent Orders</span><button class="btn-sm" onclick="switchCustSection('cs-orders',document.querySelectorAll('.cust-snav-item')[1])">View All</button></div>
+          <table><thead><tr><th>Order ID</th><th>Item</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag-mono">#ZR-20245</span></td><td>Banarasi Silk Saree</td><td>05 Jun 2025</td><td>₹8,499</td><td><span class="status-badge s-shipped">Shipped</span></td><td><button class="btn-sm">Track</button></td></tr>
+            <tr><td><span class="tag-mono">#ZR-20198</span></td><td>Bridal Lehenga Set</td><td>22 May 2025</td><td>₹24,999</td><td><span class="status-badge s-delivered">Delivered</span></td><td><button class="btn-sm">Review</button></td></tr>
+            <tr><td><span class="tag-mono">#ZR-20177</span></td><td>Chanderi Cotton Suit</td><td>10 May 2025</td><td>₹3,899</td><td><span class="status-badge s-delivered">Delivered</span></td><td><button class="btn-sm">Review</button></td></tr>
+            <tr><td><span class="tag-mono">#ZR-20144</span></td><td>Kundan Jewellery Set</td><td>28 Apr 2025</td><td>₹9,800</td><td><span class="status-badge s-delivered">Delivered</span></td><td><button class="btn-sm">Reorder</button></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <!-- Orders -->
+      <div class="cust-section" id="cs-orders">
+        <div class="cust-page-title">My Orders</div>
+        <div class="cust-page-sub">Track and manage all your orders</div>
+        <div class="table-card">
+          <div class="table-card-header"><span class="table-card-title">All Orders (14)</span><div class="search-bar"><span class="search-icon">🔍</span><input type="text" placeholder="Search orders..."></div></div>
+          <table><thead><tr><th>Order ID</th><th>Item</th><th>Date</th><th>Amount</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag-mono">#ZR-20245</span></td><td>Banarasi Silk Saree</td><td>05 Jun 2025</td><td>₹8,499</td><td>UPI</td><td><span class="status-badge s-shipped">Shipped</span></td><td><button class="btn-sm">Track</button></td></tr>
+            <tr><td><span class="tag-mono">#ZR-20240</span></td><td>Paithani Silk Saree</td><td>01 Jun 2025</td><td>₹15,200</td><td>Card</td><td><span class="status-badge s-processing">Processing</span></td><td><button class="btn-sm">Details</button></td></tr>
+            <tr><td><span class="tag-mono">#ZR-20198</span></td><td>Bridal Lehenga Set</td><td>22 May 2025</td><td>₹24,999</td><td>EMI</td><td><span class="status-badge s-delivered">Delivered</span></td><td><button class="btn-sm">Review</button></td></tr>
+            <tr><td><span class="tag-mono">#ZR-20177</span></td><td>Chanderi Cotton Suit</td><td>10 May 2025</td><td>₹3,899</td><td>COD</td><td><span class="status-badge s-delivered">Delivered</span></td><td><button class="btn-sm">Review</button></td></tr>
+            <tr><td><span class="tag-mono">#ZR-20162</span></td><td>Anarkali Fusion Dress</td><td>30 Apr 2025</td><td>₹6,499</td><td>UPI</td><td><span class="status-badge s-delivered">Delivered</span></td><td><button class="btn-sm">Reorder</button></td></tr>
+            <tr><td><span class="tag-mono">#ZR-20144</span></td><td>Kundan Jewellery Set</td><td>28 Apr 2025</td><td>₹9,800</td><td>Card</td><td><span class="status-badge s-delivered">Delivered</span></td><td><button class="btn-sm">Reorder</button></td></tr>
+            <tr><td><span class="tag-mono">#ZR-20110</span></td><td>Kanjivaram Silk Saree</td><td>15 Apr 2025</td><td>₹12,750</td><td>UPI</td><td><span class="status-badge s-cancelled">Cancelled</span></td><td><button class="btn-sm">Reorder</button></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <!-- Wishlist -->
+      <div class="cust-section" id="cs-wishlist">
+        <div class="cust-page-title">My Wishlist</div>
+        <div class="cust-page-sub">8 saved items — 3 are now on sale!</div>
+        <div class="wish-grid">
+          <div class="wish-card"><div class="wish-img" style="background:linear-gradient(135deg,#F0E4D0,#E8D4BC)">🥻</div><div><div class="wish-name">Banarasi Silk — Maroon</div><div class="wish-price">₹9,200<span class="wish-old">₹12,000</span></div><button class="btn-gold" style="font-size:.7rem;padding:.4rem .9rem;">Add to Cart</button></div></div>
+          <div class="wish-card"><div class="wish-img" style="background:linear-gradient(135deg,#E8D0E8,#D8B8D8)">👗</div><div><div class="wish-name">Embroidered Lehenga — Teal</div><div class="wish-price">₹18,500</div><button class="btn-gold" style="font-size:.7rem;padding:.4rem .9rem;">Add to Cart</button></div></div>
+          <div class="wish-card"><div class="wish-img" style="background:linear-gradient(135deg,#D0E8E0,#B8D8C8)">🌸</div><div><div class="wish-name">Georgette Suit — Sage</div><div class="wish-price">₹4,800<span class="wish-old">₹6,200</span></div><button class="btn-gold" style="font-size:.7rem;padding:.4rem .9rem;">Add to Cart</button></div></div>
+          <div class="wish-card"><div class="wish-img" style="background:linear-gradient(135deg,#F0D8D0,#E8C8B8)">✨</div><div><div class="wish-name">Anarkali Set — Coral</div><div class="wish-price">₹7,200</div><button class="btn-gold" style="font-size:.7rem;padding:.4rem .9rem;">Add to Cart</button></div></div>
+          <div class="wish-card"><div class="wish-img" style="background:linear-gradient(135deg,#E0D8F0,#C8B8E8)">🥻</div><div><div class="wish-name">Paithani Silk — Purple</div><div class="wish-price">₹16,000<span class="wish-old">₹20,000</span></div><button class="btn-gold" style="font-size:.7rem;padding:.4rem .9rem;">Add to Cart</button></div></div>
+          <div class="wish-card"><div class="wish-img" style="background:linear-gradient(135deg,#F0D0D8,#E8B8C0)">💍</div><div><div class="wish-name">Polki Necklace Set</div><div class="wish-price">₹11,400</div><button class="btn-gold" style="font-size:.7rem;padding:.4rem .9rem;">Add to Cart</button></div></div>
+        </div>
+      </div>
+      <!-- Addresses -->
+      <div class="cust-section" id="cs-addresses">
+        <div class="cust-page-title">Saved Addresses</div>
+        <div class="cust-page-sub">Manage your delivery addresses</div>
+        <div class="addr-grid">
+          <div class="addr-card"><span class="addr-badge">Default</span><div class="addr-name">Priya Reddy</div><div class="addr-txt">12, Jubilee Hills Road No.36<br>Hyderabad, Telangana — 500033<br>📱 +91 98765 43210</div><div class="addr-actions"><button class="btn-sm">Edit</button><button class="btn-sm">Remove</button></div></div>
+          <div class="addr-card"><span class="addr-badge" style="background:var(--blush);color:var(--rose-deep);">Work</span><div class="addr-name">Priya Reddy</div><div class="addr-txt">HITEC City, Tower B, Floor 4<br>Hyderabad, Telangana — 500081<br>📱 +91 98765 43210</div><div class="addr-actions"><button class="btn-sm">Edit</button><button class="btn-sm">Set Default</button></div></div>
+          <div class="addr-add-card"><div class="addr-add-inner"><div class="addr-add-icon">+</div><div style="font-size:.8rem;">Add New Address</div></div></div>
+        </div>
+      </div>
+      <!-- Profile -->
+      <div class="cust-section" id="cs-profile">
+        <div class="cust-page-title">My Profile</div>
+        <div class="cust-page-sub">Manage your personal information</div>
+        <div class="profile-form">
+          <div class="form-row">
+            <div class="form-field"><label class="fl-label">First Name</label><input class="fl-input" value="Priya"></div>
+            <div class="form-field"><label class="fl-label">Last Name</label><input class="fl-input" value="Reddy"></div>
+            <div class="form-field"><label class="fl-label">Email</label><input class="fl-input" value="priya.r@gmail.com"></div>
+            <div class="form-field"><label class="fl-label">Phone</label><input class="fl-input" value="+91 98765 43210"></div>
+          </div>
+          <div class="divider"></div>
+          <button class="btn-gold">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 3: ADMIN LOGIN (separate, gated)
+══════════════════════════════════════════════ -->
+<div class="page admin-login-page" id="page-admin-login">
+  <div class="admin-login-box">
+    <div class="alb-header">
+      <div class="alb-label">ZARI Boutique</div>
+      <div class="alb-title">Admin Portal</div>
+    </div>
+    <div class="alb-body">
+      <div class="alb-error" id="adminLoginError">Incorrect credentials. Please try again.</div>
+      <div class="form-group">
+        <label class="form-label">Admin Email</label>
+        <input class="form-input" id="adminEmail" type="email" placeholder="admin@zari.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="adminPwd" type="password" placeholder="Enter password">
+      </div>
+      <button class="form-submit" onclick="doAdminLogin()">Sign In to Admin Panel</button>
+      <div class="alb-hint">Demo: <code>admin@zari.com</code> / <code>admin123</code></div>
+      <a class="alb-back" onclick="goTo('page-store')">Customer storefront</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 4: ADMIN DASHBOARD (full screen, separate)
+══════════════════════════════════════════════ -->
+<div class="page admin-page" id="page-admin">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-inner">
+      <div>
+        <div class="asb-header">
+          <div class="asb-logo">ZARI Admin</div>
+          <div class="asb-sub">Boutique Management v2.5</div>
+        </div>
+        <div class="asb-user">
+          <div class="asb-avatar">A</div>
+          <div><div class="asb-uname">Admin User</div><div class="asb-role">Super Admin</div></div>
+        </div>
+        <ul class="asb-nav">
+          <li class="asb-section">Main</li>
+          <li class="asb-item active" onclick="switchAdminSec('as-overview',this)"><span>📊</span><span>Overview</span></li>
+          <li class="asb-item" onclick="switchAdminSec('as-orders',this)"><span>📦</span><span>Orders</span><span class="asb-badge">12</span></li>
+          <li class="asb-section">Commerce</li>
+          <li class="asb-item" onclick="switchAdminSec('as-inventory',this)"><span>🏷️</span><span>Inventory</span></li>
+          <li class="asb-item" onclick="switchAdminSec('as-payments',this)"><span>💳</span><span>Payments</span></li>
+          <li class="asb-item" onclick="switchAdminSec('as-customers',this)"><span>👥</span><span>Customers</span></li>
+          <li class="asb-section">System</li>
+          <li class="asb-item" onclick="switchAdminSec('as-settings',this)"><span>⚙️</span><span>Settings</span></li>
+        </ul>
+      </div>
+      <button class="asb-logout" onclick="adminLogout()"><span>🚪</span><span>Sign Out</span></button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="admin-main">
+
+    <!-- OVERVIEW -->
+    <div class="admin-section active" id="as-overview">
+      <div class="admin-topbar">
+        <div class="atb-left">
+          <div class="admin-page-title">Daily Overview</div>
+          <div class="admin-date">Thursday, 11 June 2025 · Hyderabad</div>
+        </div>
+        <div class="atb-right">
+          <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+          <button class="btn-gold" style="font-size:.72rem;padding:.5rem 1rem;" onclick="openAddProduct()">+ Add Product</button>
+        </div>
+      </div>
+      <div class="adm-kpi-row">
+        <div class="adm-kpi"><div><div class="adm-kpi-val">₹1,24,800</div><div class="adm-kpi-lbl">Today's Revenue</div><div class="adm-kpi-trend t-up">↑ 18% vs yesterday</div></div><div class="adm-kpi-icon i-gold">💰</div></div>
+        <div class="adm-kpi"><div><div class="adm-kpi-val">48</div><div class="adm-kpi-lbl">Orders Today</div><div class="adm-kpi-trend t-up">↑ 12 new this hour</div></div><div class="adm-kpi-icon i-plum">📦</div></div>
+        <div class="adm-kpi"><div><div class="adm-kpi-val">₹2,600</div><div class="adm-kpi-lbl">Avg. Order Value</div><div class="adm-kpi-trend t-down">↓ 3% vs last week</div></div><div class="adm-kpi-icon i-rose">📈</div></div>
+        <div class="adm-kpi"><div><div class="adm-kpi-val">7</div><div class="adm-kpi-lbl">Low Stock Alerts</div><div class="adm-kpi-trend t-warn">⚠ Needs attention</div></div><div class="adm-kpi-icon i-green">🏷️</div></div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-title">Weekly Revenue — June 2025</div>
+          <div class="bar-chart">
+            <div class="bar-grp"><div class="bar" style="height:60px"></div><div class="bar-lbl">Mon</div></div>
+            <div class="bar-grp"><div class="bar" style="height:85px"></div><div class="bar-lbl">Tue</div></div>
+            <div class="bar-grp"><div class="bar" style="height:72px"></div><div class="bar-lbl">Wed</div></div>
+            <div class="bar-grp"><div class="bar gold" style="height:105px"></div><div class="bar-lbl">Thu</div></div>
+            <div class="bar-grp"><div class="bar" style="height:50px;opacity:.25"></div><div class="bar-lbl">Fri</div></div>
+            <div class="bar-grp"><div class="bar" style="height:50px;opacity:.25"></div><div class="bar-lbl">Sat</div></div>
+            <div class="bar-grp"><div class="bar" style="height:50px;opacity:.25"></div><div class="bar-lbl">Sun</div></div>
+          </div>
+          <div style="display:flex;gap:1rem;margin-top:.6rem;font-size:.66rem;color:var(--text-muted);">
+            <span>Mon ₹72K</span><span>Tue ₹1.02L</span><span>Wed ₹86K</span><span style="color:var(--gold);font-weight:700;">Thu ₹1.24L ✦</span>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Sales by Category</div>
+          <div class="donut-wrap">
+            <svg width="90" height="90" viewBox="0 0 100 100" style="flex-shrink:0">
+              <circle cx="50" cy="50" r="36" fill="none" stroke="#EDE8E3" stroke-width="14"/>
+              <circle cx="50" cy="50" r="36" fill="none" stroke="#2D0B2E" stroke-width="14" stroke-dasharray="90 136" stroke-dashoffset="-10" transform="rotate(-90 50 50)"/>
+              <circle cx="50" cy="50" r="36" fill="none" stroke="#C9A96E" stroke-width="14" stroke-dasharray="50 176" stroke-dashoffset="-100" transform="rotate(-90 50 50)"/>
+              <circle cx="50" cy="50" r="36" fill="none" stroke="#B8707A" stroke-width="14" stroke-dasharray="28 198" stroke-dashoffset="-150" transform="rotate(-90 50 50)"/>
+              <circle cx="50" cy="50" r="36" fill="none" stroke="#5B9BD5" stroke-width="14" stroke-dasharray="18 208" stroke-dashoffset="-178" transform="rotate(-90 50 50)"/>
+              <text x="50" y="54" text-anchor="middle" font-size="9" fill="#2D0B2E" font-weight="700">40%</text>
+            </svg>
+            <div>
+              <div class="donut-legend-item"><div class="d-dot" style="background:#2D0B2E"></div><span class="d-lbl">Sarees</span><span class="d-val">40%</span></div>
+              <div class="donut-legend-item"><div class="d-dot" style="background:#C9A96E"></div><span class="d-lbl">Lehengas</span><span class="d-val">22%</span></div>
+              <div class="donut-legend-item"><div class="d-dot" style="background:#B8707A"></div><span class="d-lbl">Suits</span><span class="d-val">20%</span></div>
+              <div class="donut-legend-item"><div class="d-dot" style="background:#5B9BD5"></div><span class="d-lbl">Others</span><span class="d-val">18%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-card-header">
+          <span class="table-card-title">Today's Orders — Live Feed</span>
+          <div style="display:flex;align-items:center;gap:.6rem;">
+            <span class="live-dot"></span><span class="live-lbl">Live</span>
+            <div class="search-bar" style="width:170px;"><span class="search-icon">🔍</span><input type="text" placeholder="Search..."></div>
+          </div>
+        </div>
+        <table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th><th>Payment</th><th>City</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag-mono">#ZR-20281</span></td><td>Ananya Krishnan</td><td>Kanjivaram Saree</td><td>₹12,750</td><td>UPI</td><td>Chennai</td><td><span class="status-badge s-pending">Pending</span></td><td><button class="btn-sm">Process</button></td></tr>
+          <tr><td><span class="tag-mono">#ZR-20280</span></td><td>Meera Patel</td><td>Lehenga + Accessories</td><td>₹31,200</td><td>Card</td><td>Ahmedabad</td><td><span class="status-badge s-processing">Processing</span></td><td><button class="btn-sm">Ship</button></td></tr>
+          <tr><td><span class="tag-mono">#ZR-20279</span></td><td>Priya Reddy</td><td>Banarasi Silk Saree</td><td>₹8,499</td><td>UPI</td><td>Hyderabad</td><td><span class="status-badge s-shipped">Shipped</span></td><td><button class="btn-sm">Track</button></td></tr>
+          <tr><td><span class="tag-mono">#ZR-20278</span></td><td>Sunita Sharma</td><td>Chanderi Suit ×2</td><td>₹7,798</td><td>COD</td><td>Delhi</td><td><span class="status-badge s-delivered">Delivered</span></td><td><button class="btn-sm">Invoice</button></td></tr>
+          <tr><td><span class="tag-mono">#ZR-20277</span></td><td>Lakshmi Iyer</td><td>Paithani Saree</td><td>₹15,200</td><td>EMI</td><td>Pune</td><td><span class="status-badge s-processing">Processing</span></td><td><button class="btn-sm">Ship</button></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="admin-section" id="as-orders">
+      <div class="admin-topbar"><div class="atb-left"><div class="admin-page-title">Order Management</div></div><button class="btn-gold" style="font-size:.72rem;padding:.5rem 1rem;" onclick="exportAdminData('orders')">Export CSV</button></div>
+      <div class="adm-kpi-row">
+        <div class="adm-kpi"><div><div class="adm-kpi-val">48</div><div class="adm-kpi-lbl">Today's Orders</div></div><div class="adm-kpi-icon i-gold">📦</div></div>
+        <div class="adm-kpi"><div><div class="adm-kpi-val">12</div><div class="adm-kpi-lbl">Pending</div></div><div class="adm-kpi-icon i-rose">⏳</div></div>
+        <div class="adm-kpi"><div><div class="adm-kpi-val">8</div><div class="adm-kpi-lbl">To Ship</div></div><div class="adm-kpi-icon i-plum">🚚</div></div>
+        <div class="adm-kpi"><div><div class="adm-kpi-val">2</div><div class="adm-kpi-lbl">Returns</div></div><div class="adm-kpi-icon i-green">↩</div></div>
+      </div>
+      <div class="table-card">
+        <div class="table-card-header">
+          <span class="table-card-title">All Orders — June 2025</span>
+          <div class="filter-pills" style="margin-top:0;">
+            <button class="pill active" onclick="filterPill(this)">All</button>
+            <button class="pill" onclick="filterPill(this)">Pending</button>
+            <button class="pill" onclick="filterPill(this)">Processing</button>
+            <button class="pill" onclick="filterPill(this)">Shipped</button>
+            <button class="pill" onclick="filterPill(this)">Delivered</button>
+          </div>
+        </div>
+        <table><thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Amount</th><th>Date</th><th>City</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag-mono">#ZR-20281</span></td><td>Ananya Krishnan</td><td>Kanjivaram Saree</td><td>₹12,750</td><td>11 Jun</td><td>Chennai</td><td><span class="status-badge s-pending">Pending</span></td><td><button class="btn-sm">Process</button></td></tr>
+          <tr><td><span class="tag-mono">#ZR-20280</span></td><td>Meera Patel</td><td>Bridal Lehenga</td><td>₹31,200</td><td>11 Jun</td><td>Ahmedabad</td><td><span class="status-badge s-processing">Processing</span></td><td><button class="btn-sm">Ship</button></td></tr>
+          <tr><td><span class="tag-mono">#ZR-20279</span></td><td>Priya Reddy</td><td>Banarasi Silk</td><td>₹8,499</td><td>11 Jun</td><td>Hyderabad</td><td><span class="status-badge s-shipped">Shipped</span></td><td><button class="btn-sm">Track</button></td></tr>
+          <tr><td><span class="tag-mono">#ZR-20278</span></td><td>Sunita Sharma</td><td>Chanderi Suit ×2</td><td>₹7,798</td><td>11 Jun</td><td>Delhi</td><td><span class="status-badge s-delivered">Delivered</span></td><td><button class="btn-sm">Invoice</button></td></tr>
+          <tr><td><span class="tag-mono">#ZR-20277</span></td><td>Lakshmi Iyer</td><td>Paithani Saree</td><td>₹15,200</td><td>11 Jun</td><td>Pune</td><td><span class="status-badge s-processing">Processing</span></td><td><button class="btn-sm">Ship</button></td></tr>
+          <tr><td><span class="tag-mono">#ZR-20276</span></td><td>Divya Menon</td><td>Kundan Set</td><td>₹9,800</td><td>10 Jun</td><td>Kochi</td><td><span class="status-badge s-delivered">Delivered</span></td><td><button class="btn-sm">Invoice</button></td></tr>
+          <tr><td><span class="tag-mono">#ZR-20275</span></td><td>Riya Kapoor</td><td>Anarkali Dress</td><td>₹6,499</td><td>10 Jun</td><td>Mumbai</td><td><span class="status-badge s-shipped">Shipped</span></td><td><button class="btn-sm">Track</button></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div class="admin-section" id="as-inventory">
+      <div class="admin-topbar"><div class="atb-left"><div class="admin-page-title">Inventory Management</div></div><button class="btn-gold" style="font-size:.72rem;padding:.5rem 1rem;" onclick="openAddProduct()">+ Add Stock</button></div>
+      <div class="admin-action-note" id="adminActionNote">Product saved to inventory preview.</div>
+      <div class="admin-form-card" id="adminProductForm">
+        <div class="table-card-header" style="padding:0 0 1rem;"><span class="table-card-title">Add Product / Stock</span></div>
+        <div class="admin-form-grid">
+          <div class="form-group"><label class="form-label">Product Name</label><input class="form-input" id="adminProductName" value="New Festive Saree"></div>
+          <div class="form-group"><label class="form-label">Category</label><input class="form-input" id="adminProductCategory" value="Sarees"></div>
+          <div class="form-group"><label class="form-label">SKU</label><input class="form-input" id="adminProductSku" value="ZR-NEW-001"></div>
+          <div class="form-group"><label class="form-label">Stock Qty</label><input class="form-input" id="adminProductStock" type="number" value="25"></div>
+          <div class="form-group"><label class="form-label">Price</label><input class="form-input" id="adminProductPrice" value="₹7,999"></div>
+          <div class="form-group"><label class="form-label">Status</label><input class="form-input" id="adminProductStatus" value="In Stock"></div>
+          <div class="form-group full"><label class="form-label">Description</label><input class="form-input" id="adminProductDesc" value="Festive-ready hand-finished product for the new collection."></div>
+        </div>
+        <div style="display:flex;gap:.75rem;margin-top:1rem;flex-wrap:wrap;">
+          <button class="btn-gold" style="font-size:.72rem;padding:.55rem 1rem;" onclick="saveAdminProduct()">Save Product</button>
+          <button class="btn-sm" onclick="closeAddProduct()">Cancel</button>
+        </div>
+      </div>
+      <div class="inv-grid">
+        <div class="inv-card"><div class="inv-name">Banarasi Silk Sarees</div><div class="inv-num">124 <span class="inv-unit">units</span></div><div class="inv-bar-bg"><div class="inv-fill good" style="width:62%"></div></div><div class="inv-status">Good stock</div></div>
+        <div class="inv-card"><div class="inv-name">Kanjivaram Silk Sarees</div><div class="inv-num">88 <span class="inv-unit">units</span></div><div class="inv-bar-bg"><div class="inv-fill good" style="width:44%"></div></div><div class="inv-status">Adequate</div></div>
+        <div class="inv-card"><div class="inv-name">Bridal Lehenga Sets</div><div class="inv-num" style="color:var(--danger)">12 <span class="inv-unit">units</span></div><div class="inv-bar-bg"><div class="inv-fill low" style="width:12%"></div></div><div class="inv-status" style="color:var(--danger)">⚠ Low Stock</div></div>
+        <div class="inv-card"><div class="inv-name">Paithani Silk Sarees</div><div class="inv-num" style="color:var(--warning)">24 <span class="inv-unit">units</span></div><div class="inv-bar-bg"><div class="inv-fill warn" style="width:24%"></div></div><div class="inv-status" style="color:var(--warning)">⚠ Reorder Soon</div></div>
+        <div class="inv-card"><div class="inv-name">Chanderi Suits</div><div class="inv-num">210 <span class="inv-unit">units</span></div><div class="inv-bar-bg"><div class="inv-fill good" style="width:84%"></div></div><div class="inv-status">Well stocked</div></div>
+        <div class="inv-card"><div class="inv-name">Salwar Suit Sets</div><div class="inv-num">156 <span class="inv-unit">units</span></div><div class="inv-bar-bg"><div class="inv-fill good" style="width:78%"></div></div><div class="inv-status">Good stock</div></div>
+        <div class="inv-card"><div class="inv-name">Anarkali Dresses</div><div class="inv-num" style="color:var(--danger)">8 <span class="inv-unit">units</span></div><div class="inv-bar-bg"><div class="inv-fill low" style="width:8%"></div></div><div class="inv-status" style="color:var(--danger)">⚠ Critical Low</div></div>
+        <div class="inv-card"><div class="inv-name">Kundan Jewellery Sets</div><div class="inv-num">47 <span class="inv-unit">units</span></div><div class="inv-bar-bg"><div class="inv-fill good" style="width:47%"></div></div><div class="inv-status">Adequate</div></div>
+      </div>
+      <div class="table-card">
+        <div class="table-card-header"><span class="table-card-title">Full Inventory Details</span></div>
+        <table><thead><tr><th>SKU</th><th>Product</th><th>Category</th><th>In Stock</th><th>Sold (Month)</th><th>Price</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag-mono">ZR-SAR-001</span></td><td>Banarasi Silk — Red</td><td>Sarees</td><td>42</td><td>28</td><td>₹8,499</td><td><span class="status-badge s-good">In Stock</span></td><td><button class="btn-sm">Edit</button></td></tr>
+          <tr><td><span class="tag-mono">ZR-LEH-005</span></td><td>Bridal Lehenga — Gold</td><td>Lehengas</td><td>12</td><td>18</td><td>₹24,999</td><td><span class="status-badge s-low">Low Stock</span></td><td><button class="btn-sm">Restock</button></td></tr>
+          <tr><td><span class="tag-mono">ZR-SAR-009</span></td><td>Paithani Silk — Green</td><td>Sarees</td><td>24</td><td>22</td><td>₹15,200</td><td><span class="status-badge s-reorder">Reorder</span></td><td><button class="btn-sm">Restock</button></td></tr>
+          <tr><td><span class="tag-mono">ZR-FUS-012</span></td><td>Anarkali Fusion — Coral</td><td>Fusion Wear</td><td>8</td><td>31</td><td>₹6,499</td><td><span class="status-badge s-cancelled">Critical</span></td><td><button class="btn-sm">Restock</button></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div class="admin-section" id="as-payments">
+      <div class="admin-topbar"><div class="atb-left"><div class="admin-page-title">Payments & Finance</div></div><button class="btn-gold" style="font-size:.72rem;padding:.5rem 1rem;" onclick="exportAdminData('payments')">Export Report</button></div>
+      <div class="adm-kpi-row">
+        <div class="adm-kpi"><div><div class="adm-kpi-val">₹1.24L</div><div class="adm-kpi-lbl">Today's Revenue</div><div class="adm-kpi-trend t-up">↑ 18%</div></div><div class="adm-kpi-icon i-gold">💰</div></div>
+        <div class="adm-kpi"><div><div class="adm-kpi-val">₹8.6L</div><div class="adm-kpi-lbl">This Month</div><div class="adm-kpi-trend t-up">↑ 24%</div></div><div class="adm-kpi-icon i-green">📅</div></div>
+        <div class="adm-kpi"><div><div class="adm-kpi-val">₹4,820</div><div class="adm-kpi-lbl">Pending Payouts</div><div class="adm-kpi-trend t-warn">3 transactions</div></div><div class="adm-kpi-icon i-rose">⏳</div></div>
+        <div class="adm-kpi"><div><div class="adm-kpi-val">₹12,400</div><div class="adm-kpi-lbl">Refunds (Month)</div><div class="adm-kpi-trend t-down">2 cases</div></div><div class="adm-kpi-icon i-plum">↩</div></div>
+      </div>
+      <div class="pay-2col">
+        <div class="txn-list">
+          <div class="table-card-header"><span class="table-card-title">Recent Transactions</span></div>
+          <div class="txn-item"><div class="txn-icon txn-in">💳</div><div><div class="txn-name">Meera Patel — #ZR-20280</div><div class="txn-ref">TXN-8829341 · Card · 11 Jun 14:22</div></div><div class="txn-amt credit">+₹31,200</div></div>
+          <div class="txn-item"><div class="txn-icon txn-in">📱</div><div><div class="txn-name">Priya Reddy — #ZR-20279</div><div class="txn-ref">TXN-8829208 · UPI · 11 Jun 12:15</div></div><div class="txn-amt credit">+₹8,499</div></div>
+          <div class="txn-item"><div class="txn-icon txn-in">💳</div><div><div class="txn-name">Lakshmi Iyer — #ZR-20277</div><div class="txn-ref">TXN-8828990 · EMI · 11 Jun 10:40</div></div><div class="txn-amt credit">+₹15,200</div></div>
+          <div class="txn-item"><div class="txn-icon txn-out">↩</div><div><div class="txn-name">Refund — #ZR-20265</div><div class="txn-ref">TXN-8827654 · Refund · 10 Jun 16:00</div></div><div class="txn-amt debit">−₹6,499</div></div>
+          <div class="txn-item"><div class="txn-icon txn-in">💰</div><div><div class="txn-name">Divya Menon — #ZR-20276</div><div class="txn-ref">TXN-8827544 · UPI · 10 Jun 14:11</div></div><div class="txn-amt credit">+₹9,800</div></div>
+          <div class="txn-item"><div class="txn-icon txn-in">🏦</div><div><div class="txn-name">Sunita Sharma — #ZR-20278</div><div class="txn-ref">TXN-8827100 · COD · 11 Jun 09:00</div></div><div class="txn-amt credit">+₹7,798</div></div>
+        </div>
+        <div class="pay-summary">
+          <div class="chart-title">Payment Methods</div>
+          <div class="bar-chart" style="height:85px;margin-bottom:.65rem;">
+            <div class="bar-grp"><div class="bar gold" style="height:70px"></div><div class="bar-lbl">UPI</div></div>
+            <div class="bar-grp"><div class="bar" style="height:50px"></div><div class="bar-lbl">Card</div></div>
+            <div class="bar-grp"><div class="bar" style="height:34px;opacity:.7"></div><div class="bar-lbl">COD</div></div>
+            <div class="bar-grp"><div class="bar" style="height:26px;opacity:.6"></div><div class="bar-lbl">EMI</div></div>
+          </div>
+          <div style="height:1px;background:var(--border-soft);margin:.75rem 0;"></div>
+          <div class="pay-row"><span class="pay-lbl">UPI</span><span class="pay-val">₹52,400</span></div>
+          <div class="pay-row"><span class="pay-lbl">Card</span><span class="pay-val">₹39,200</span></div>
+          <div class="pay-row"><span class="pay-lbl">COD</span><span class="pay-val">₹18,600</span></div>
+          <div class="pay-row"><span class="pay-lbl">EMI</span><span class="pay-val">₹14,600</span></div>
+          <div style="height:1px;background:var(--border-soft);margin:.75rem 0;"></div>
+          <div class="pay-row" style="border:none;"><span class="pay-lbl" style="font-weight:700;color:var(--plum);">Total</span><span class="pay-val" style="font-size:1.15rem;">₹1,24,800</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMERS -->
+    <div class="admin-section" id="as-customers">
+      <div class="admin-topbar"><div class="atb-left"><div class="admin-page-title">Customer Management</div></div><button class="btn-gold" style="font-size:.72rem;padding:.5rem 1rem;" onclick="exportAdminData('customers')">Export List</button></div>
+      <div class="cust-kpi">
+        <div class="adm-kpi"><div><div class="adm-kpi-val">18,420</div><div class="adm-kpi-lbl">Total Customers</div><div class="adm-kpi-trend t-up">↑ 240 this month</div></div><div class="adm-kpi-icon i-gold">👥</div></div>
+        <div class="adm-kpi"><div><div class="adm-kpi-val">3,800</div><div class="adm-kpi-lbl">Repeat Customers</div><div class="adm-kpi-trend t-up">21% retention</div></div><div class="adm-kpi-icon i-green">⭐</div></div>
+        <div class="adm-kpi"><div><div class="adm-kpi-val">₹6,540</div><div class="adm-kpi-lbl">Avg. Lifetime Value</div><div class="adm-kpi-trend t-up">↑ 8% vs last yr</div></div><div class="adm-kpi-icon i-rose">💎</div></div>
+      </div>
+      <div class="table-card">
+        <div class="table-card-header"><span class="table-card-title">Top Customers</span><div class="search-bar"><span class="search-icon">🔍</span><input type="text" placeholder="Search customers..."></div></div>
+        <table><thead><tr><th>Customer</th><th>Email</th><th>City</th><th>Orders</th><th>Spent</th><th>Last Order</th><th>Tier</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><strong>Priya Reddy</strong></td><td class="tag-mono">priya.r@gmail.com</td><td>Hyderabad</td><td>14</td><td>₹1,20,000</td><td>11 Jun</td><td><span class="status-badge s-delivered">Gold</span></td><td><button class="btn-sm">View</button></td></tr>
+          <tr><td><strong>Meera Patel</strong></td><td class="tag-mono">meera.p@email.com</td><td>Ahmedabad</td><td>9</td><td>₹98,400</td><td>11 Jun</td><td><span class="status-badge s-delivered">Gold</span></td><td><button class="btn-sm">View</button></td></tr>
+          <tr><td><strong>Ananya Krishnan</strong></td><td class="tag-mono">ananya.k@email.com</td><td>Chennai</td><td>7</td><td>₹74,200</td><td>11 Jun</td><td><span class="status-badge s-shipped">Silver</span></td><td><button class="btn-sm">View</button></td></tr>
+          <tr><td><strong>Divya Menon</strong></td><td class="tag-mono">divya.m@email.com</td><td>Kochi</td><td>6</td><td>₹52,800</td><td>10 Jun</td><td><span class="status-badge s-shipped">Silver</span></td><td><button class="btn-sm">View</button></td></tr>
+          <tr><td><strong>Lakshmi Iyer</strong></td><td class="tag-mono">lakshmi.i@email.com</td><td>Pune</td><td>5</td><td>₹48,000</td><td>11 Jun</td><td><span class="status-badge s-processing">Bronze</span></td><td><button class="btn-sm">View</button></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="admin-section" id="as-settings">
+      <div class="admin-topbar">
+        <div class="atb-left">
+          <div class="admin-page-title">Settings</div>
+          <div class="admin-date">Store controls and admin preferences</div>
+        </div>
+        <button class="btn-gold" style="font-size:.72rem;padding:.5rem 1rem;" onclick="saveAdminSettings()">Save Settings</button>
+      </div>
+      <div class="admin-action-note" id="settingsActionNote">Settings saved for this demo session.</div>
+      <div class="settings-grid">
+        <div class="settings-card">
+          <div class="settings-card-title">Storefront</div>
+          <div class="form-group"><label class="form-label">Store Name</label><input class="form-input" value="ZARI Boutique"></div>
+          <div class="form-group"><label class="form-label">Support Email</label><input class="form-input" value="support@zari.com"></div>
+          <div class="form-group"><label class="form-label">Shipping Threshold</label><input class="form-input" value="₹3,000"></div>
+        </div>
+        <div class="settings-card">
+          <div class="settings-card-title">Operations</div>
+          <label class="toggle-row"><span>Accept online payments</span><input type="checkbox" checked></label>
+          <label class="toggle-row"><span>Allow COD orders</span><input type="checkbox" checked></label>
+          <label class="toggle-row"><span>Low stock notifications</span><input type="checkbox" checked></label>
+          <label class="toggle-row"><span>Auto-send order emails</span><input type="checkbox" checked></label>
+        </div>
+        <div class="settings-card">
+          <div class="settings-card-title">Admin Profile</div>
+          <div class="form-group"><label class="form-label">Admin Name</label><input class="form-input" value="Admin User"></div>
+          <div class="form-group"><label class="form-label">Role</label><input class="form-input" value="Super Admin"></div>
+          <div class="form-group"><label class="form-label">Region</label><input class="form-input" value="Hyderabad"></div>
+        </div>
+        <div class="settings-card">
+          <div class="settings-card-title">Reports</div>
+          <label class="toggle-row"><span>Daily revenue digest</span><input type="checkbox" checked></label>
+          <label class="toggle-row"><span>Weekly inventory report</span><input type="checkbox"></label>
+          <label class="toggle-row"><span>Customer growth report</span><input type="checkbox" checked></label>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end admin-main -->
+</div><!-- end admin page -->
+
+<!-- ══ LOGIN MODAL (Customer) ══ -->
+<div class="modal-overlay" id="loginModal">
+  <div class="login-modal">
+    <div class="modal-header">
+      <div class="modal-logo">Z<span>A</span>RI</div>
+      <div class="modal-subtitle">Welcome back — sign in to continue shopping</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <div class="modal-tab active" onclick="switchModalTab('login',this)">Sign In</div>
+        <div class="modal-tab" onclick="switchModalTab('register',this)">Create Account</div>
+      </div>
+      <div class="modal-tab-content active" id="modal-login">
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="your@email.com" id="custEmail"></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="Password" id="custPwd"></div>
+        <button class="form-submit" onclick="doCustomerLogin()">Sign In</button>
+        <div class="form-alt">Demo: any email + any password</div>
+        <a class="admin-login-link" onclick="closeModal();goTo('page-admin-login')">Admin? Sign in to Admin Panel →</a>
+      </div>
+      <div class="modal-tab-content" id="modal-register">
+        <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" placeholder="Priya Reddy"></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="Create password"></div>
+        <button class="form-submit" onclick="doCustomerLogin()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-dh"><div class="cart-dh-title" id="cartTitle">Your Cart (3)</div><button class="close-btn" onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total-row"><span class="cart-total-lbl">Total</span><span class="cart-total-val" id="cartTotal">₹43,298</span></div>
+    <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout →</button>
+    <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+    <div class="cart-note">Free shipping · Secure payment · Easy returns</div>
+  </div>
+</div>
+
+<script>
+let cartOpen = false;
+let loggedIn = false;
+let adminLoggedIn = false;
+let profileOpen = false;
+let currentProductId = 'banarasi';
+let selectedSize = 'Free Size';
+let pdpQty = 1;
+const products = {
+  banarasi: { name:'Banarasi Silk Saree', category:'Sarees', desc:'Pure silk with gold zari border, woven in Varanasi and finished for festive occasions.', detail:'Free Size · Red', price:8499, icon:'🥻', bg:'linear-gradient(135deg,#F0E4D0,#E8D4BC)', stars:'★★★★★', sizes:['Free Size','Blouse 36','Blouse 38','Blouse 40'] },
+  bridal: { name:'Bridal Lehenga Set', category:'Bridal', desc:'Embroidered dupatta, heavy handwork and a coordinated three-piece bridal set.', detail:'Gold', price:24999, icon:'👗', bg:'linear-gradient(135deg,#E8D0E8,#D8B8D8)', stars:'★★★★☆', sizes:['XS','S','M','L','XL'] },
+  kanjivaram: { name:'Kanjivaram Silk Saree', category:'Sarees', desc:'Temple border, rich pallu and contrast blouse with a traditional silk finish.', detail:'Contrast Blouse', price:12750, icon:'🌸', bg:'linear-gradient(135deg,#D0E8E0,#B8D8C8)', stars:'★★★★★', sizes:['Free Size','Blouse 36','Blouse 38','Blouse 40'] },
+  anarkali: { name:'Anarkali Fusion Dress', category:'Fusion', desc:'Georgette silhouette with sequin work, palazzo pants and festive movement.', detail:'Coral', price:6499, icon:'✨', bg:'linear-gradient(135deg,#F0D8D0,#E8C8B8)', stars:'★★★★☆', sizes:['S','M','L','XL'] },
+  paithani: { name:'Paithani Silk Saree', category:'Sarees', desc:'Peacock motif, traditional weave and a luminous Maharashtrian festive drape.', detail:'Purple', price:15200, icon:'🥻', bg:'linear-gradient(135deg,#E0D8F0,#C8B8E8)', stars:'★★★★★', sizes:['Free Size','Blouse 36','Blouse 38','Blouse 40'] },
+  coord: { name:'Indo-Western Co-ord Set', category:'Fusion', desc:'Crop top, wide leg pants and dupatta for an easy modern occasion look.', detail:'Ivory', price:4299, icon:'👗', bg:'linear-gradient(135deg,#F0E8D0,#E8D8B8)', stars:'★★★★☆', sizes:['XS','S','M','L','XL'] },
+  chanderi: { name:'Chanderi Cotton Suit', category:'Suits', desc:'Lightweight handblock printed suit for casual celebrations and day events.', detail:'Sage', price:3899, icon:'🌸', bg:'linear-gradient(135deg,#D8E8F0,#B8D0E8)', stars:'★★★★★', sizes:['S','M','L','XL','XXL'] },
+  kundan: { name:'Kundan Jewellery Set', category:'Accessories', desc:'Necklace, earrings and maang tikka with polished kundan-style detailing.', detail:'Gold Finish', price:9800, icon:'💍', bg:'linear-gradient(135deg,#F0D0D8,#E8B8C0)', stars:'★★★★☆', sizes:['One Size'] }
+};
+let cartItems = [
+  { id:'banarasi', size:'Free Size', qty:1 },
+  { id:'bridal', size:'M', qty:1 },
+  { id:'kundan', size:'One Size', qty:1 }
+];
+
+function goTo(pageId) {
+  if (pageId === 'page-customer' && !loggedIn) {
+    goTo('page-store');
+    openModal();
+    return;
+  }
+  if (pageId === 'page-admin' && !adminLoggedIn) {
+    goTo('page-admin-login');
+    return;
+  }
+  if (pageId === 'page-checkout') renderCheckout();
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// Profile dropdown
+function toggleProfileDrop() {
+  profileOpen = !profileOpen;
+  document.querySelector('.profile-wrapper').classList.toggle('open', profileOpen);
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.profile-wrapper')) {
+    profileOpen = false;
+    const pw = document.querySelector('.profile-wrapper');
+    if (pw) pw.classList.remove('open');
+  }
+});
+
+// Customer login
+function openModal() { document.getElementById('loginModal').classList.add('open'); }
+function closeModal() { document.getElementById('loginModal').classList.remove('open'); }
+function doCustomerLogin() {
+  loggedIn = true;
+  document.getElementById('navNotLoggedIn').style.display = 'none';
+  document.getElementById('navLoggedIn').style.display = 'block';
+  closeModal();
+}
+function signOut() {
+  loggedIn = false;
+  document.getElementById('navNotLoggedIn').style.display = 'block';
+  document.getElementById('navLoggedIn').style.display = 'none';
+  profileOpen = false;
+  document.querySelector('.profile-wrapper').classList.remove('open');
+  goTo('page-store');
+}
+function goToCustomerDash() {
+  profileOpen = false;
+  document.querySelector('.profile-wrapper').classList.remove('open');
+  goTo('page-customer');
+}
+
+// Modal tabs
+function switchModalTab(tab, el) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.modal-tab-content').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('modal-' + tab).classList.add('active');
+}
+
+// Admin login
+function doAdminLogin() {
+  const email = document.getElementById('adminEmail').value;
+  const pwd = document.getElementById('adminPwd').value;
+  const err = document.getElementById('adminLoginError');
+  if (email === 'admin@zari.com' && pwd === 'admin123') {
+    adminLoggedIn = true;
+    err.classList.remove('show');
+    goTo('page-admin');
+  } else {
+    err.classList.add('show');
+  }
+}
+function adminLogout() {
+  adminLoggedIn = false;
+  document.getElementById('adminPwd').value = '';
+  goTo('page-admin-login');
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && document.getElementById('page-admin-login').classList.contains('active')) {
+    doAdminLogin();
+  }
+});
+
+// Cart
+function formatINR(amount) {
+  return '₹' + amount.toLocaleString('en-IN');
+}
+function cartItemCount() {
+  return cartItems.reduce((sum, item) => sum + item.qty, 0);
+}
+function cartTotal() {
+  return cartItems.reduce((sum, item) => sum + (products[item.id].price * item.qty), 0);
+}
+function syncCartBadges() {
+  document.querySelectorAll('.cart-count').forEach(badge => {
+    badge.textContent = cartItemCount();
+  });
+}
+function renderCart() {
+  const cartItemsEl = document.getElementById('cartItems');
+  const count = cartItemCount();
+  document.getElementById('cartTitle').textContent = `Your Cart (${count})`;
+  syncCartBadges();
+  document.getElementById('cartTotal').textContent = formatINR(cartTotal());
+  if (!cartItems.length) {
+    cartItemsEl.innerHTML = '<div class="cart-empty">Your cart is empty.</div>';
+    return;
+  }
+  cartItemsEl.innerHTML = cartItems.map((item, index) => {
+    const product = products[item.id];
+    return `
+      <div class="cart-item">
+        <div class="ci-img" style="background:${product.bg}">${product.icon}</div>
+        <div class="cart-item-main">
+          <div class="ci-name">${product.name}</div>
+          <div class="ci-detail">${item.size} · ${product.detail}</div>
+          <div class="ci-price">${formatINR(product.price * item.qty)}</div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeCartQty(${index},-1)">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="changeCartQty(${index},1)">+</button>
+            <button class="cart-remove" onclick="removeCartItem(${index})">Delete</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+function toggleCart() {
+  cartOpen = !cartOpen;
+  renderCart();
+  document.getElementById('cartOverlay').classList.toggle('open', cartOpen);
+  document.getElementById('cartDrawer').classList.toggle('open', cartOpen);
+}
+function closeCart() {
+  cartOpen = false;
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+function proceedToCheckout() {
+  if (!cartItems.length) {
+    renderCart();
+    return;
+  }
+  closeCart();
+  goTo('page-checkout');
+}
+function selectPayment(el) {
+  document.querySelectorAll('.payment-card').forEach(card => card.classList.remove('active'));
+  el.classList.add('active');
+}
+function completePayment() {
+  if (!cartItems.length) return;
+  const orderId = '#ZR-' + new Date().getFullYear().toString().slice(2) + Math.floor(10000 + Math.random() * 90000);
+  document.getElementById('confirmedOrderId').textContent = orderId;
+  document.getElementById('confirmedAmount').textContent = formatINR(cartTotal());
+  cartItems = [];
+  renderCart();
+  goTo('page-confirmation');
+}
+function addCart(productId, size = products[productId].sizes[0], qty = 1) {
+  const existing = cartItems.find(item => item.id === productId && item.size === size);
+  if (existing) existing.qty += qty;
+  else cartItems.push({ id: productId, size, qty });
+  renderCart();
+  document.querySelectorAll('.cart-count').forEach(cc => {
+    cc.style.transform = 'scale(1.6)';
+    setTimeout(() => cc.style.transform = 'scale(1)', 200);
+  });
+}
+function changeCartQty(index, delta) {
+  cartItems[index].qty += delta;
+  if (cartItems[index].qty <= 0) cartItems.splice(index, 1);
+  renderCart();
+}
+function removeCartItem(index) {
+  cartItems.splice(index, 1);
+  renderCart();
+}
+function clearCart() {
+  cartItems = [];
+  renderCart();
+}
+function renderCheckout() {
+  const checkoutItems = document.getElementById('checkoutItems');
+  const total = cartTotal();
+  checkoutItems.innerHTML = cartItems.length ? cartItems.map(item => {
+    const product = products[item.id];
+    return `
+      <div class="summary-item">
+        <div class="summary-img" style="background:${product.bg}">${product.icon}</div>
+        <div>
+          <div class="summary-name">${product.name}</div>
+          <div class="summary-meta">${item.size} · Qty ${item.qty}</div>
+          <div class="summary-price">${formatINR(product.price * item.qty)}</div>
+        </div>
+      </div>`;
+  }).join('') : '<div class="cart-empty">Your cart is empty.</div>';
+  document.getElementById('checkoutSubtotal').textContent = formatINR(total);
+  document.getElementById('checkoutTotal').textContent = formatINR(total);
+}
+function openProduct(productId) {
+  const product = products[productId];
+  currentProductId = productId;
+  selectedSize = product.sizes[0];
+  pdpQty = 1;
+  document.getElementById('pdpMedia').style.background = product.bg;
+  document.getElementById('pdpMedia').textContent = product.icon;
+  document.getElementById('pdpCategory').textContent = product.category;
+  document.getElementById('pdpTitle').textContent = product.name;
+  document.getElementById('pdpStars').textContent = product.stars;
+  document.getElementById('pdpPrice').textContent = formatINR(product.price);
+  document.getElementById('pdpDesc').textContent = product.desc;
+  document.getElementById('pdpQty').textContent = pdpQty;
+  document.getElementById('pdpSizes').innerHTML = product.sizes.map(size =>
+    `<button class="size-btn ${size === selectedSize ? 'active' : ''}" onclick="selectSize('${size}',this)">${size}</button>`
+  ).join('');
+  goTo('page-product');
+}
+function selectSize(size, el) {
+  selectedSize = size;
+  document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+  el.classList.add('active');
+}
+function changePdpQty(delta) {
+  pdpQty = Math.max(1, pdpQty + delta);
+  document.getElementById('pdpQty').textContent = pdpQty;
+}
+function addSelectedProductToCart() {
+  addCart(currentProductId, selectedSize, pdpQty);
+  toggleCart();
+}
+function goToCategory(category) {
+  goTo('page-store');
+  document.querySelectorAll('.pill').forEach(pill => pill.classList.remove('active'));
+  const matchingPill = Array.from(document.querySelectorAll('.pill')).find(pill => pill.textContent.includes(category));
+  if (matchingPill) matchingPill.classList.add('active');
+  document.getElementById('productsSection').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// Customer dashboard sections
+function switchCustSection(id, el) {
+  document.querySelectorAll('.cust-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.cust-snav-item').forEach(i => i.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+// Admin sections
+function switchAdminSec(id, el) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.asb-item').forEach(i => i.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+function openAddProduct() {
+  const inventoryNav = Array.from(document.querySelectorAll('.asb-item')).find(item => item.textContent.includes('Inventory'));
+  if (inventoryNav) switchAdminSec('as-inventory', inventoryNav);
+  document.getElementById('adminProductForm').classList.add('open');
+  document.getElementById('adminActionNote').classList.remove('show');
+  document.getElementById('adminProductName').focus();
+}
+function closeAddProduct() {
+  document.getElementById('adminProductForm').classList.remove('open');
+}
+function saveAdminProduct() {
+  const sku = document.getElementById('adminProductSku').value || 'ZR-NEW';
+  const name = document.getElementById('adminProductName').value || 'New Product';
+  const category = document.getElementById('adminProductCategory').value || 'General';
+  const stock = document.getElementById('adminProductStock').value || '0';
+  const price = document.getElementById('adminProductPrice').value || '₹0';
+  const tbody = document.querySelector('#as-inventory table tbody');
+  const row = document.createElement('tr');
+  row.innerHTML = `<td><span class="tag-mono">${sku}</span></td><td>${name}</td><td>${category}</td><td>${stock}</td><td>0</td><td>${price}</td><td><span class="status-badge s-good">In Stock</span></td><td><button class="btn-sm">Edit</button></td>`;
+  tbody.prepend(row);
+  closeAddProduct();
+  const note = document.getElementById('adminActionNote');
+  note.textContent = `${name} saved to inventory preview.`;
+  note.classList.add('show');
+}
+function exportAdminData(type) {
+  const datasets = {
+    orders: {
+      filename: 'zari-orders.csv',
+      rows: [['Order ID','Customer','Product','Amount','Date','City','Status'],['ZR-20281','Ananya Krishnan','Kanjivaram Saree','12750','11 Jun','Chennai','Pending'],['ZR-20280','Meera Patel','Bridal Lehenga','31200','11 Jun','Ahmedabad','Processing'],['ZR-20279','Priya Reddy','Banarasi Silk','8499','11 Jun','Hyderabad','Shipped']]
+    },
+    payments: {
+      filename: 'zari-payment-report.csv',
+      rows: [['Metric','Amount'],['Today Revenue','124800'],['This Month','860000'],['Pending Payouts','4820'],['Refunds Month','12400']]
+    },
+    customers: {
+      filename: 'zari-customers.csv',
+      rows: [['Customer','Email','City','Orders','Spent','Tier'],['Priya Reddy','priya.r@gmail.com','Hyderabad','14','120000','Gold'],['Meera Patel','meera.p@email.com','Ahmedabad','9','98400','Gold'],['Ananya Krishnan','ananya.k@email.com','Chennai','7','74200','Silver']]
+    }
+  };
+  const data = datasets[type];
+  const csv = data.rows.map(row => row.map(cell => `"${String(cell).replaceAll('"','""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type:'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = data.filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+function saveAdminSettings() {
+  const note = document.getElementById('settingsActionNote');
+  note.classList.add('show');
+  setTimeout(() => note.classList.remove('show'), 2500);
+}
+
+// Pills
+function filterPill(el) {
+  el.closest('.filter-pills').querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Close modal on overlay click
+renderCart();
+document.getElementById('loginModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
